@@ -87,7 +87,7 @@ NAV = [
             ("My courses", "courses:mine"),
             ("Membership", "membership:mine"),
             ("Profile", "me:profile"),
-            ("Notifications", "me:notifications"),
+            ("Notifications", "comms:preferences"),
         ],
     ),
 ]

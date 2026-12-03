@@ -5,7 +5,7 @@
   <h1>{{ c.title }}</h1><p class="lede">{{ c.summary }}</p>
   {% for m in messages %}<p class="notice">{{ m }}</p>{% endfor %}
   <div class="split">
-    <div><dl class="facts"><dt>Level</dt><dd>{{ c.level }}</dd><dt>Price</dt><dd>{% if c.price_kobo %}₦{{ c.price_naira }}{% if c.instalments %} (or two instalments){% endif %}{% else %}Free{% endif %}</dd><dt>To complete</dt><dd>Attend {{ c.min_attendance_pct }}% of sessions{% if c.certificates %}, then get a certificate{% endif %}</dd></dl>
+    <div><dl class="facts"><dt>Level</dt><dd>{{ c.level }}</dd><dt>Price</dt><dd>{% if c.price_kobo %}{{ c.price_label }}{% if c.instalments %} (or two instalments){% endif %}{% else %}Free{% endif %}</dd><dt>To complete</dt><dd>Attend {{ c.min_attendance_pct }}% of sessions{% if c.certificates %}, then get a certificate{% endif %}</dd></dl>
       <div class="description">{{ c.description|linebreaks }}</div></div>
     <aside class="panel" id="enrol">
       {% if cohorts %}<h2>Enrol</h2>

@@ -207,7 +207,7 @@ button.danger:hover { background: var(--error-soft); }
 .panel .actions > :first-child { grid-column: 1 / -1; }
 
 /* ---------- Staff shell (Hub OS) ---------- */
-.shell { display: grid; min-height: 100vh; }
+.shell { display: grid; min-height: 100vh; align-content: start; }
 .side { display: none; }
 .topbar { background: var(--surface); border-bottom: 1px solid var(--line); }
 .topbar summary { list-style: none; display: flex; justify-content: space-between; align-items: center; min-height: 60px; padding: 0 var(--page-x); cursor: pointer; }
@@ -227,7 +227,7 @@ button.danger:hover { background: var(--error-soft); }
 .who { margin: 16px 10px 4px; font-weight: 500; font-size: 15px; display: grid; }
 .who span { font-weight: 400; color: var(--muted); font-size: 13px; }
 @media (min-width: 960px) {
-  .shell { grid-template-columns: 260px minmax(0, 1fr); }
+  .shell { grid-template-columns: 260px minmax(0, 1fr); align-content: stretch; }
   .side { display: block; position: sticky; top: 0; height: 100vh; overflow: auto; padding: 20px 12px; border-right: 1px solid var(--line); background: var(--surface); }
   .side .brand { padding: 0 10px; min-height: 32px; }
   .topbar { display: none; }

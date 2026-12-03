@@ -1,9 +1,10 @@
 {% extends "base.html" %}
+{% load hub_tags %}
 {% block title %}Test checkout{% endblock %}
 {% block content %}
   <div class="narrow">
     <p class="notice warn"><strong>Test mode.</strong> No money moves. Set PAYSTACK_SECRET_KEY to use Paystack.</p>
-    <h1>Pay ₦{% widthratio order.amount_kobo 100 1 %}</h1>
+    <h1>Pay {{ order.amount_kobo|naira }}</h1>
     <p class="lede">{{ order.description }} · {{ order.buyer_name }}</p>
     <form method="post" class="actions" style="margin-top:24px">{% csrf_token %}<button type="submit" name="pay" value="1">Pay (test)</button><button type="submit" class="secondary" name="cancel" value="1">Cancel</button></form>
   </div>

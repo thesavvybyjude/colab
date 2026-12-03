@@ -30,6 +30,10 @@ class TicketType(models.Model):
         return self.price_kobo // 100
 
     @property
+    def price_label(self):
+        return f"₦{self.price_kobo // 100:,}" if self.price_kobo else "Free"
+
+    @property
     def on_sale(self):
         from django.utils import timezone
 

@@ -31,6 +31,10 @@ class MembershipPlan(models.Model):
     def price_naira(self):
         return self.price_kobo // 100
 
+    @property
+    def price_label(self):
+        return f"₦{self.price_kobo // 100:,}" if self.price_kobo else "Free"
+
 
 class Membership(models.Model):
     """One person on one plan for one period at a time. Renewing extends the end date."""

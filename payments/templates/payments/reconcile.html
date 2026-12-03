@@ -1,4 +1,5 @@
 {% extends "staff.html" %}
+{% load hub_tags %}
 {% block title %}Reconciliation · CoLab Jos{% endblock %}
 {% block content %}
   <div class="page-head"><div><h1>Reconciliation{% if run %}: {{ run.day|date:"j M" }}{% endif %}</h1><p class="lede">Paystack's records matched against Hub OS orders. Runs nightly at 02:00.</p></div>
@@ -7,7 +8,7 @@
     <div class="stats"><div class="stat"><div class="label">Matched</div><div class="value">{{ run.matched }}</div><div class="note">orders</div></div>
       <div class="stat"><div class="label">Mismatches</div><div class="value">{{ run.mismatches|length }}</div><div class="note">{% if run.mismatches %}{% if run.resolved %}resolved{% else %}needs a look{% endif %}{% else %}all clear{% endif %}</div></div>
       <div class="stat"><div class="label">Manual</div><div class="value">{{ run.manual }}</div><div class="note">cash and POS</div></div></div>
-    {% for m in run.mismatches %}<div class="alert"><span class="mono">{{ m.ref }}</span> · ₦{% widthratio m.amount 100 1 %}: {{ m.problem }}
+    {% for m in run.mismatches %}<div class="alert"><span class="mono">{{ m.ref }}</span> · {{ m.amount|naira }}: {{ m.problem }}
       <form method="post" class="actions" style="margin-top:10px">{% csrf_token %}<input type="hidden" name="ref" value="{{ m.ref }}"><input type="hidden" name="run" value="{{ run.pk }}"><button type="submit" name="action" value="recheck">Re-check with Paystack</button><button type="submit" class="secondary" name="action" value="resolve">Mark as resolved</button></form></div>
     {% empty %}<p class="notice">Every payment matches an order. Nothing to fix.</p>{% endfor %}
   {% else %}<p class="empty">No reconciliation has run yet.</p>{% endif %}

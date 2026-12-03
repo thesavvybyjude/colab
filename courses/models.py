@@ -30,6 +30,10 @@ class Course(models.Model):
     def price_naira(self):
         return self.price_kobo // 100
 
+    @property
+    def price_label(self):
+        return f"₦{self.price_kobo // 100:,}" if self.price_kobo else "Free"
+
 
 class Cohort(models.Model):
     course = models.ForeignKey(Course, on_delete=models.CASCADE, related_name="cohorts")

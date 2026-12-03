@@ -12,7 +12,7 @@
       <div class="ticket-main">{% include "includes/date_block.html" %}<div><h2>{{ event.title }}</h2><p class="meta">{{ event.when }}<br>{{ event.space }}, CoLab Jos</p></div></div>
       <div class="ticket-stub qr-stub">
         <div><span class="meta">Reference</span><br><span class="ticket-ref">{{ r.reference }}</span><br><span class="ticket-name">{{ r.name }}</span>
-          {% if r.ticket_type %}<br><span class="meta">{{ r.ticket_type.name }}{% if r.ticket_type.price_kobo %} · ₦{{ r.ticket_type.price_naira }}{% endif %}</span>{% endif %}</div>
+          {% if r.ticket_type %}<br><span class="meta">{{ r.ticket_type.name }}{% if r.ticket_type.price_kobo %} · {{ r.ticket_type.price_label }}{% endif %}</span>{% endif %}</div>
         {% if r.status == "confirmed" %}<div class="qr" aria-label="QR code for {{ r.reference }}">{{ qr|safe }}</div>{% endif %}
       </div>
     </div>

@@ -191,7 +191,7 @@ def refunds(request):
                 "waiting": r.status == "requested" and r.approval and r.approval.status == "pending",
             }
         )
-    return render(request, "payments/refunds.html", {"cards": cards, "limit": limit})
+    return render(request, "payments/refunds.html", {"cards": cards, "limit_label": f"₦{limit:,}"})
 
 
 @role_required("finance")

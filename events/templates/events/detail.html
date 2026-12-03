@@ -30,7 +30,7 @@
             {% csrf_token %}
             {% if form.non_field_errors %}<p class="alert" role="alert">{{ form.non_field_errors|join:" " }}</p>{% endif %}
             <fieldset class="types"><legend class="meta">Choose a ticket</legend>
-              {% for t in ticket_types %}<label class="check"><input type="radio" name="ticket_type" value="{{ t.pk }}"{% if not t.on_sale %} disabled{% elif forloop.first %} checked{% endif %}><span><strong>{{ t.name }}</strong> · {% if t.price_kobo %}₦{{ t.price_naira }}{% else %}Free{% endif %}<br><span class="meta">{% if t.on_sale %}{% if t.members_only %}Members only · {% endif %}{{ t.places|add:0 }} places{% else %}Not on sale{% endif %}</span></span></label>{% endfor %}
+              {% for t in ticket_types %}<label class="check"><input type="radio" name="ticket_type" value="{{ t.pk }}"{% if not t.on_sale %} disabled{% elif forloop.first %} checked{% endif %}><span><strong>{{ t.name }}</strong> · {{ t.price_label }}<br><span class="meta">{% if t.on_sale %}{% if t.members_only %}Members only · {% endif %}{{ t.places|add:0 }} places{% else %}Not on sale{% endif %}</span></span></label>{% endfor %}
             </fieldset>
             {% for field in form %}{% include "includes/field.html" %}{% endfor %}
             <button type="submit">Continue</button>

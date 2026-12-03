@@ -1,4 +1,5 @@
 {% extends "staff.html" %}
+{% load hub_tags %}
 {% block title %}My courses · CoLab Jos{% endblock %}
 {% block content %}
   <div class="page-head"><div><h1>My courses</h1></div></div>
@@ -11,7 +12,7 @@
         {% if i.due %}<dt>Due</dt><dd>{{ i.due.title }} by {{ i.due.due|date:"j M" }}</dd>{% endif %}
         {% if i.e.certificate_code %}<dt>Certificate</dt><dd><a href="{% url 'courses:certificate' i.e.certificate_code %}">{{ i.e.certificate_code }}</a></dd>{% endif %}</dl>
       {% if i.materials %}<p class="meta" style="margin-top:12px">Materials: {% for m in i.materials %}{% if m.link %}<a href="{{ m.link }}">{{ m.title }}</a>{% else %}{{ m.title }}{% endif %}{% if not forloop.last %} · {% endif %}{% endfor %}</p>{% endif %}
-      {% if i.e.owes_kobo %}<form method="post" style="margin-top:12px">{% csrf_token %}<button name="enrolment" value="{{ i.e.pk }}">Pay the balance (₦{% widthratio i.e.owes_kobo 100 1 %})</button></form>{% endif %}
+      {% if i.e.owes_kobo %}<form method="post" style="margin-top:12px">{% csrf_token %}<button name="enrolment" value="{{ i.e.pk }}">Pay the balance ({{ i.e.owes_kobo|naira }})</button></form>{% endif %}
     </div>
   {% empty %}<p class="empty">You're not on a course. <a href="{% url 'courses:catalogue' %}">See the courses</a></p>{% endfor %}
 {% endblock %}

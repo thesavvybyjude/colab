@@ -1,0 +1,6 @@
+{% extends "staff.html" %}
+{% block title %}Templates · CoLab Jos{% endblock %}
+{% block content %}
+  <div class="page-head"><div><h1>Templates</h1><p class="lede">Pick a style on any publicity item; the graphic fills itself in from the event.</p></div></div>
+  <div class="graphics">{% for label, s in previews %}<figure><div class="g">{{ s|safe }}</div><figcaption><strong>{{ label }}</strong></figcaption></figure>{% empty %}<p class="empty">Make publicity for an event first to preview the styles with real data.</p>{% endfor %}</div>
+{% endblock %}

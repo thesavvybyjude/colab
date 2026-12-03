@@ -290,3 +290,7 @@ fieldset.types .check { border: 1px solid var(--line-strong); border-radius: var
 .seg { display: inline-flex; gap: 12px; font-size: 15px; }
 .seg input { width: 18px; height: 18px; min-height: 0; vertical-align: -3px; }
 .certificate { text-align: center; padding: 56px 32px; border: 2px solid var(--text); }
+.graphics { display: grid; grid-template-columns: 1fr 0.56fr; gap: 16px; align-items: start; }
+.graphics figure { margin: 0; display: grid; gap: 10px; }
+.graphics .g svg, .graphics .g img { width: 100%; height: auto; display: block; border-radius: 12px; box-shadow: 0 1px 0 var(--line), 0 8px 24px rgba(0,0,0,.08); }
+@media (max-width: 559px) { .graphics { grid-template-columns: 1fr; } }

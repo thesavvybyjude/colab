@@ -1,0 +1,27 @@
+{% extends "staff.html" %}
+{% load static %}
+{% block title %}Publicity: {{ p.subject_title }}{% endblock %}
+{% block content %}
+  <a class="back" href="{% url 'publishing:home' %}">← Publicity</a>
+  <div class="page-head"><div><h1>{{ p.subject_title }}</h1><p class="lede">{{ p.get_status_display }}{% if p.scheduled_for %} · for {{ p.scheduled_for|date:"D j M H:i" }}{% endif %}</p></div></div>
+  {% if can_decide %}<form method="post" class="notice" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">{% csrf_token %}<span style="flex:1">Waiting for your sign-off.</span><input name="note" placeholder="Note (optional)" aria-label="Note"><button name="action" value="approve">Approve</button><button class="secondary" name="action" value="decline">Ask for changes</button></form>{% endif %}
+  <div class="split">
+    <div>
+      <div class="graphics">
+        <figure><div class="g">{% if p.image %}<img src="{{ p.image.url }}" alt="">{% else %}{{ post|safe }}{% endif %}</div><figcaption class="actions"><a class="button secondary" href="{% url 'publishing:svg' p.pk 'post' %}">SVG</a><button class="secondary png" data-size="1080x1080">Download PNG</button></figcaption></figure>
+        <figure><div class="g story">{{ story|safe }}</div><figcaption class="actions"><a class="button secondary" href="{% url 'publishing:svg' p.pk 'story' %}">SVG</a><button class="secondary png" data-size="1080x1920">Story PNG</button></figcaption></figure>
+      </div>
+      {% if p.status == "approved" or p.status == "posted" %}
+        <h2 class="section-title">Record where it was posted</h2>
+        <ul class="event-list">{% for c, label, done in channels %}<li class="checkin-row"><span><strong>{{ label }}</strong>{% if done %}<br><span class="meta">{{ done.by }} · {{ done.at|slice:":16" }}{% if done.url %} · <a href="{{ done.url }}">link</a>{% endif %}</span>{% endif %}</span>
+          {% if done %}<span class="tag good">Posted</span>{% else %}<form method="post" class="inline-form" style="display:flex;gap:8px">{% csrf_token %}<input type="hidden" name="channel" value="{{ c }}"><input name="url" placeholder="Link (optional)" aria-label="Link to the post"><button name="action" value="posted">Mark posted</button></form>{% endif %}</li>{% endfor %}</ul>
+      {% endif %}
+    </div>
+    <form method="post" enctype="multipart/form-data" class="form panel">{% csrf_token %}
+      {% for field in form %}{% if field.name == "channels" %}<fieldset class="types"><legend class="meta">Channels</legend>{% for c in field %}<label class="check">{{ c.tag }}<span>{{ c.choice_label }}</span></label>{% endfor %}</fieldset>{% else %}{% include "includes/field.html" %}{% endif %}{% endfor %}
+      <div class="actions"><button name="action" value="save">Save</button><button class="secondary" name="action" value="regenerate">Rewrite caption from the event</button></div>
+      {% if p.status == "draft" or p.status == "declined" %}<button class="secondary" name="action" value="submit">Send for approval</button>{% endif %}
+    </form>
+  </div>
+  <script src="{% static 'publishing/png.js' %}"></script>
+{% endblock %}

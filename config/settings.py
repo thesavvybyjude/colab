@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     "membership",
     "courses",
     "comms",
+    "publishing",
 ]
 
 MIDDLEWARE = [

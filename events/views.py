@@ -24,7 +24,11 @@ def event_detail(request, pk):
     from registrations.forms import RegistrationForm
 
     event = get_object_or_404(Event.objects.select_related("space"), pk=pk, status=Event.Status.APPROVED)
-    return render(request, "events/detail.html", {"event": event, "form": RegistrationForm()})
+    return render(
+        request,
+        "events/detail.html",
+        {"event": event, "form": RegistrationForm(), "ticket_types": list(event.ticket_types.all())},
+    )
 
 
 def healthz(request):

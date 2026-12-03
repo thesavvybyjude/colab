@@ -37,6 +37,8 @@ INSTALLED_APPS = [
     "access",
     "reception",
     "network",
+    "payments",
+    "ticketing",
 ]
 
 MIDDLEWARE = [

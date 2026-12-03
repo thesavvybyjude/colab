@@ -13,6 +13,20 @@ class Registration(models.Model):
     reference = models.CharField(max_length=12, unique=True)
     walk_in = models.BooleanField(default=False)
     checked_in_at = models.DateTimeField(null=True, blank=True)
+    status = models.CharField(
+        max_length=10,
+        choices=[("confirmed", "Confirmed"), ("held", "Held while paying"), ("cancelled", "Cancelled")],
+        default="confirmed",
+    )
+    ticket_type = models.ForeignKey(
+        "ticketing.TicketType", null=True, blank=True, on_delete=models.PROTECT, related_name="registrations"
+    )
+    order = models.ForeignKey(
+        "payments.Order", null=True, blank=True, on_delete=models.SET_NULL, related_name="registrations"
+    )
+    user = models.ForeignKey(
+        "accounts.User", null=True, blank=True, on_delete=models.SET_NULL, related_name="registrations"
+    )
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -20,6 +34,7 @@ class Registration(models.Model):
         constraints = [
             models.UniqueConstraint(
                 fields=["event", "phone"],
+                condition=~models.Q(status="cancelled"),
                 name="one_registration_per_phone_per_event",
                 violation_error_message="This phone number is already registered for this event.",
             )

@@ -23,6 +23,18 @@
         {% if not event.takes_registrations %}
           <h2 id="register-title">Open to all</h2>
           <p class="meta">No registration needed. Just come along.</p>
+        {% elif ticket_types %}
+          <h2 id="register-title">Tickets</h2>
+          {% if event.places_left is not None %}<p class="meta">{{ event.places_left }} of {{ event.capacity }} places left</p>{% endif %}
+          <form method="post" action="{% url 'ticketing:buy' event.pk %}#register" class="form">
+            {% csrf_token %}
+            {% if form.non_field_errors %}<p class="alert" role="alert">{{ form.non_field_errors|join:" " }}</p>{% endif %}
+            <fieldset class="types"><legend class="meta">Choose a ticket</legend>
+              {% for t in ticket_types %}<label class="check"><input type="radio" name="ticket_type" value="{{ t.pk }}"{% if not t.on_sale %} disabled{% elif forloop.first %} checked{% endif %}><span><strong>{{ t.name }}</strong> · {% if t.price_kobo %}₦{{ t.price_naira }}{% else %}Free{% endif %}<br><span class="meta">{% if t.on_sale %}{% if t.members_only %}Members only · {% endif %}{{ t.places|add:0 }} places{% else %}Not on sale{% endif %}</span></span></label>{% endfor %}
+            </fieldset>
+            {% for field in form %}{% include "includes/field.html" %}{% endfor %}
+            <button type="submit">Continue</button>
+          </form>
         {% elif event.is_full %}
           <h2 id="register-title">Full</h2>
           <p class="meta">All {{ event.capacity }} places are taken.</p>

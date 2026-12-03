@@ -1,0 +1,9 @@
+{% extends "staff.html" %}
+{% block title %}My tickets · CoLab Jos{% endblock %}
+{% block content %}
+  <div class="page-head"><div><h1>My tickets</h1></div></div>
+  <nav class="filters"><a href="?tab=upcoming"{% if tab == "upcoming" %} aria-current="true"{% endif %}>Upcoming</a><a href="?tab=past"{% if tab == "past" %} aria-current="true"{% endif %}>Past</a></nav>
+  {% if first %}<div class="ticket" style="margin-top:0;margin-bottom:24px"><div class="ticket-main">{% include "includes/date_block.html" with event=first.event %}<div><h2>{{ first.event.title }}</h2><p class="meta">{{ first.event.when }}<br>{{ first.event.space }}</p></div></div>
+    <div class="ticket-stub qr-stub"><div><span class="meta">Reference</span><br><span class="ticket-ref">{{ first.reference }}</span><br><span class="ticket-name">{{ first.name }}</span></div><div class="qr">{{ qr|safe }}</div></div></div>{% endif %}
+  <ul class="event-list">{% for r in regs %}{% if r != first %}<li><a class="event-row" href="{% url 'ticketing:ticket' r.reference %}">{% include "includes/date_block.html" with event=r.event %}<span class="event-title">{{ r.event.title }}</span><span class="meta"><span>{{ r.event.time_range }}</span><span>{{ r.event.space }}</span>{% if r.status == "held" %}<span class="tag warn">Unpaid</span>{% else %}<span class="tag good">{% if r.checked_in_at %}Attended{% else %}Registered{% endif %}</span>{% endif %}</span><span class="side"></span></a></li>{% endif %}{% empty %}<li class="empty">No tickets {% if tab == "past" %}yet{% else %}coming up{% endif %}. <a href="{% url 'home' %}">See what's on</a></li>{% endfor %}</ul>
+{% endblock %}

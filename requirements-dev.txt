@@ -35,6 +35,8 @@ python-dotenv==1.2.4
     # via pytest-env
 ruff==0.17.5
     # via colab (pyproject.toml:dev)
+segno==1.6.6
+    # via colab (pyproject.toml)
 sqlparse==0.6.1
     # via django
 typing-extensions==4.16.0

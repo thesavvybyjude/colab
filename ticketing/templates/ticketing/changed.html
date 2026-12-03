@@ -1,0 +1,2 @@
+{% extends "base.html" %}
+{% block content %}<div class="narrow"><h1>Your place is cancelled</h1><p class="lede">Thanks for letting us know. Someone else can have it now.</p>{% for m in messages %}<p class="notice">{{ m }}</p>{% endfor %}<p><a class="button secondary" href="{% url 'home' %}">See what's on</a></p></div>{% endblock %}

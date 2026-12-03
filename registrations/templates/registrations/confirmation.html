@@ -19,5 +19,6 @@
         <span class="ticket-name">{{ registration.name }}</span>
       </div>
     </div>
+    <p class="actions" style="margin-top:20px"><a class="button secondary" href="{% url 'ticketing:ticket' registration.reference %}">Show QR code</a><a class="button secondary" href="{% url 'ticketing:ics' registration.reference %}">Add to calendar</a><a class="button secondary" href="{% url 'ticketing:change' registration.reference %}">Cancel or transfer</a></p>
   </div>
 {% endblock %}

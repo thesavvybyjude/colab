@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Payment · CoLab Jos{% endblock %}
+{% block content %}
+  <div class="narrow">
+    {% if order.status == "paid" %}<p class="notice">Payment confirmed. Receipt {{ order.reference }}.</p><h1>You're in</h1>
+    {% elif order.status == "pending" %}<h1>We're checking your payment</h1><p class="lede">If you paid, your ticket appears here within a minute, even if you close this page. Reference {{ order.reference }}.</p><p><a class="button secondary" href="">Check again</a></p>
+    {% else %}<h1>Payment not completed</h1><p class="lede">Nothing was charged for {{ order.description }}. Your held place was released.</p>{% endif %}
+  </div>
+{% endblock %}

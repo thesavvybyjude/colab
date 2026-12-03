@@ -17,6 +17,10 @@ def new_reference():
     return "CLB-" + "".join(secrets.choice(ALPHABET) for _ in range(6))
 
 
+class TypeSoldOut(Exception):
+    pass
+
+
 @dataclass
 class Outcome:
     registration: Registration | None = None
@@ -25,14 +29,18 @@ class Outcome:
     full: bool = False
 
 
-def register(event, name, phone, email=""):
+def register(event, name, phone, email="", ticket_type=None, user=None, held=False):
     """Register one person for an event, never past capacity and never twice for one phone."""
     number = normalise_phone(phone)
     if number is None:
         raise ValueError("Enter a valid phone number.")
 
     for _attempt in range(5):
-        if existing := Registration.objects.filter(event_id=event.pk, phone=number).first():
+        if (
+            existing := Registration.objects.filter(event_id=event.pk, phone=number)
+            .exclude(status="cancelled")
+            .first()
+        ):
             return Outcome(registration=existing, already_registered=True)
         try:
             with transaction.atomic():
@@ -45,14 +53,26 @@ def register(event, name, phone, email=""):
                 )
                 if not claimed:
                     return Outcome(full=True)
+                if ticket_type is not None:
+                    from ticketing.models import TicketType
+
+                    if not TicketType.objects.filter(pk=ticket_type.pk, sold__lt=F("places")).update(
+                        sold=F("sold") + 1
+                    ):
+                        raise TypeSoldOut
                 registration = Registration.objects.create(
                     event_id=event.pk,
                     name=name.strip(),
                     phone=number,
                     email=email.strip(),
                     reference=new_reference(),
+                    ticket_type=ticket_type,
+                    user=user if getattr(user, "pk", None) else None,
+                    status="held" if held else "confirmed",
                 )
             return Outcome(registration=registration, created=True)
+        except TypeSoldOut:
+            return Outcome(full=True)
         except IntegrityError:
             # Same phone registered a moment ago, or (very rarely) a reference collision: the place
             # claim was rolled back with it, so look again.

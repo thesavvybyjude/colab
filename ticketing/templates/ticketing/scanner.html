@@ -1,0 +1,16 @@
+{% extends "staff.html" %}
+{% load static %}
+{% block title %}Scan tickets · CoLab Jos{% endblock %}
+{% block content %}
+  <div class="page-head"><div><h1>Scan tickets</h1><p class="lede">Works without internet. Scans sync when the connection is back.</p></div></div>
+  <div class="split">
+    <div>
+      <div class="scanner"><video id="cam" playsinline muted></video><div class="frame"></div><p id="hint">Point at the ticket QR</p></div>
+      <form id="manual" class="filters" style="margin-top:16px"><input id="ref" placeholder="Or type the reference, e.g. CLB-7AHUXE" aria-label="Ticket reference" autocapitalize="characters"><button type="submit">Check in</button></form>
+      <p id="queue" class="notice warn" hidden></p>
+    </div>
+    <aside class="panel" aria-live="polite"><h2>Last scan</h2><div id="last" style="margin-top:12px">{% if last %}<strong>{{ last.name }}</strong><br><span class="meta mono">{{ last.reference }}</span><br><span class="tag good">Checked in {{ last.checked_in_at|date:"H:i" }}</span>{% else %}<span class="meta">Nothing scanned yet.</span>{% endif %}</div></aside>
+  </div>
+  <script>window.SCAN_URL = "{% url 'ticketing:scan' %}"; window.CSRF = "{{ csrf_token }}";</script>
+  <script src="{% static 'ticketing/scanner.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "staff.html" %}
+{% block title %}Refund requests · CoLab Jos{% endblock %}
+{% block content %}
+  <div class="page-head"><div><h1>Refund requests</h1><p class="lede">Over ₦{{ limit }} needs you, and you can't approve one you requested.</p></div></div>
+  <div class="cards">
+  {% for c in cards %}
+    <div class="panel">
+      <h2>{{ c.r.order.description }}</h2>
+      <p class="meta">₦{% widthratio c.r.amount_kobo 100 1 %} · {{ c.r.order.buyer_name }} · {{ c.r.created_at|date:"j M" }}</p>
+      <dl class="facts" style="margin:12px 0"><dt>Order</dt><dd class="mono">{{ c.r.order.reference }}</dd><dt>Reason</dt><dd>{{ c.r.reason }}</dd><dt>Asked by</dt><dd>{{ c.r.requested_by.display_name }}</dd></dl>
+      {% if c.waiting and not c.mine %}<form method="post" class="actions">{% csrf_token %}<input type="hidden" name="refund" value="{{ c.r.pk }}"><button type="submit" name="action" value="approve">Approve refund</button><button type="submit" class="danger" name="action" value="decline">Decline</button></form>
+      {% elif c.waiting %}<span class="tag warn">You asked: another finance person decides</span>
+      {% else %}<span class="tag {% if c.status == 'Refunded' %}good{% endif %}">{{ c.status }}</span>{% endif %}
+    </div>
+  {% empty %}<p class="empty">No refund requests.</p>{% endfor %}
+  </div>
+{% endblock %}

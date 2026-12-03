@@ -63,6 +63,9 @@ class InquiryNote(models.Model):
     class Meta:
         ordering = ["at"]
 
+    def __str__(self):
+        return self.text[:60]
+
 
 class Answer(models.Model):
     """Ready answers reception can read out or paste."""

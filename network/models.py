@@ -73,6 +73,9 @@ class WifiGrant(models.Model):
             )
         super().save(*args, **kwargs)
 
+    def __str__(self):
+        return f"{self.person} · {self.get_network_display()}"
+
     @property
     def active(self):
         return self.revoked_at is None and self.valid_until > timezone.now()
@@ -89,3 +92,6 @@ class HealthSample(models.Model):
 
     class Meta:
         ordering = ["-at"]
+
+    def __str__(self):
+        return f"{self.access_point} {self.at:%H:%M}"

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Can't make it? · CoLab Jos{% endblock %}
+{% block content %}
+  <div class="narrow">
+    <a class="back" href="{% url 'ticketing:ticket' r.reference %}">← Your ticket</a>
+    <h1>Can't make it?</h1>
+    <p class="lede">Give your place to someone else or cancel it. Free places go back to others.</p>
+    <form method="post" class="form panel" style="margin-top:24px">{% csrf_token %}
+      {% if form.non_field_errors %}<p class="alert">{{ form.non_field_errors|join:" " }}</p>{% endif %}
+      <p class="meta" style="margin:0">{{ r.event.title }} · {{ r.reference }}</p>
+      {% for field in form %}{% include "includes/field.html" %}{% endfor %}
+      <button type="submit">Confirm</button>
+    </form>
+  </div>
+{% endblock %}

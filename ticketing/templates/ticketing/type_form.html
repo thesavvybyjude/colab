@@ -1,0 +1,7 @@
+<form method="post" class="form inline-submit panel" style="max-width:560px">{% csrf_token %}
+  <h2>Add a ticket type</h2>
+  {% if form.non_field_errors %}<p class="alert">{{ form.non_field_errors|join:" " }}</p>{% endif %}
+  {% include "includes/field.html" with field=form.name %}{% include "includes/field.html" with field=form.price %}{% include "includes/field.html" with field=form.places %}{% include "includes/field.html" with field=form.sales_end %}
+  <label class="check">{{ form.members_only }}<span>Members only</span></label>
+  <button type="submit">Add ticket type</button>
+</form>

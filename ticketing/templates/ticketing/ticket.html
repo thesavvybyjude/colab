@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Your ticket · CoLab Jos{% endblock %}
+{% block content %}
+  <div class="narrow">
+    {% url 'event_detail' event.pk as back_url %}{% include "includes/back.html" with href=back_url label=event.title %}
+    {% if r.status == "held" %}<p class="notice warn">Waiting for payment. This place is held for a few minutes. <a href="{% url 'payments:start' r.order.reference %}">Finish paying</a></p>
+    {% elif r.status == "cancelled" %}<p class="alert">This ticket was cancelled.</p>{% endif %}
+    {% if r.order and r.order.status == "paid" %}<p class="notice">Payment confirmed. Receipt {{ r.order.reference }}{% if r.order.buyer_email %} sent to {{ r.order.buyer_email }}{% endif %}.</p>{% endif %}
+    <h1>{% if r.status == "confirmed" %}You're in{% else %}Your ticket{% endif %}</h1>
+    <p class="lede">Show this at the door, or give your phone number. A screenshot works.</p>
+    <div class="ticket">
+      <div class="ticket-main">{% include "includes/date_block.html" %}<div><h2>{{ event.title }}</h2><p class="meta">{{ event.when }}<br>{{ event.space }}, CoLab Jos</p></div></div>
+      <div class="ticket-stub qr-stub">
+        <div><span class="meta">Reference</span><br><span class="ticket-ref">{{ r.reference }}</span><br><span class="ticket-name">{{ r.name }}</span>
+          {% if r.ticket_type %}<br><span class="meta">{{ r.ticket_type.name }}{% if r.ticket_type.price_kobo %} · ₦{{ r.ticket_type.price_naira }}{% endif %}</span>{% endif %}</div>
+        {% if r.status == "confirmed" %}<div class="qr" aria-label="QR code for {{ r.reference }}">{{ qr|safe }}</div>{% endif %}
+      </div>
+    </div>
+    <p class="actions" style="margin-top:20px"><a class="button secondary" href="{% url 'ticketing:ics' r.reference %}">Add to calendar</a>{% if r.status != "cancelled" and not event.has_ended %}<a class="button secondary" href="{% url 'ticketing:change' r.reference %}">Cancel or transfer</a>{% endif %}</p>
+  </div>
+{% endblock %}

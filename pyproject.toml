@@ -9,6 +9,8 @@ dependencies = [
     "psycopg[binary]>=3.2",
     "gunicorn>=23",
     "whitenoise>=6.8",
+    # QR codes on tickets, drawn as SVG on the server (pure Python, no system libraries).
+    "segno>=1.6",
 ]
 
 [dependency-groups]
@@ -19,7 +21,7 @@ DJANGO_SETTINGS_MODULE = "config.settings"
 testpaths = ["tests"]
 addopts = "-q"
 # Tests run in debug mode with the dev secret unless the environment already sets them.
-env = ["D:DJANGO_DEBUG=true"]
+env = ["D:DJANGO_DEBUG=true", "D:PAYMENTS_TEST_MODE=true"]
 
 [tool.ruff]
 line-length = 110
@@ -29,4 +31,4 @@ extend-exclude = ["*/migrations/*"]
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "DJ"]
 # The formatter keeps code at 110; long user-facing strings are left whole rather than split mid-sentence.
-ignore = ["E501"]
+ignore = ["E501", "DJ012"]  # DJ012 is member ordering only

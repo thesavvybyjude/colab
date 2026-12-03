@@ -68,3 +68,9 @@ button.secondary { background: none; color: var(--text); border: 1px solid var(-
 .status-approved { color: var(--accent); }
 .status-rejected { color: var(--error); }
 .status-changes_requested { color: #8a5a00; }
+
+/* Slice 3: registration. */
+h2 { font-size: 1.15rem; font-weight: 500; margin: 0 0 8px; }
+.register { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
+.reference { font-size: 1.1rem; }
+.reference strong { font-family: ui-monospace, monospace; letter-spacing: 0.04em; }

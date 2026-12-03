@@ -11,8 +11,8 @@ What it should do is in [`specs/001-events-core/spec.md`](specs/001-events-core/
 | 0 Foundation | Public home page, staff sign-in, admin, health check, Docker, CI | Done |
 | 1 Staff publish, public sees | Spaces and events in the admin, public upcoming list and event pages, no overlapping approved events in a space (enforced in the database) | Done |
 | 2 Pitch and approve | Hosts sign in, pitch events and see only their own; clash check at submission; admins approve, reject or ask for changes (reason required) on a review screen; approvals recorded with who and when; a second proposal for an approved slot can't be approved | Done |
-| 3 Registration | | Next |
-| 4 Check-in | | |
+| 3 Registration | Public sign-up with name and phone (email optional), no account; confirmation with a reference; "Full" when capacity is reached, enforced by the database even for simultaneous sign-ups (tested on PostgreSQL); one registration per phone per event, local and +234 formats treated as one number; open-attendance events show no form | Done |
+| 4 Check-in | | Next |
 | 5 Publicity | | |
 
 ## Run it locally

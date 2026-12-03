@@ -26,6 +26,10 @@ class Event(models.Model):
         REJECTED = "rejected", "Rejected"
         CANCELLED = "cancelled", "Cancelled"
 
+    class RegistrationMode(models.TextChoices):
+        REGISTRATION = "registration", "Registration"
+        OPEN = "open", "Open to all, no registration"
+
     title = models.CharField(max_length=200)
     description = models.TextField()
     space = models.ForeignKey(Space, on_delete=models.PROTECT, related_name="events")
@@ -41,6 +45,15 @@ class Event(models.Model):
     )
     decided_at = models.DateTimeField(null=True, blank=True)
     decision_reason = models.TextField(blank=True)
+    registration_mode = models.CharField(
+        max_length=20, choices=RegistrationMode.choices, default=RegistrationMode.REGISTRATION
+    )
+    capacity = models.PositiveIntegerField(
+        null=True, blank=True, help_text="Most people who can register. Leave empty for no limit."
+    )
+    # Places taken by registrations (walk-ins excluded). The database refuses any value over capacity,
+    # and places are claimed with one conditional UPDATE, so simultaneous sign-ups can never overbook.
+    registered_count = models.PositiveIntegerField(default=0, editable=False)
 
     class Meta:
         ordering = ["start"]
@@ -50,7 +63,13 @@ class Event(models.Model):
                 condition=models.Q(end__gt=models.F("start")),
                 name="event_end_after_start",
                 violation_error_message="End must be after start.",
-            )
+            ),
+            models.CheckConstraint(
+                condition=models.Q(capacity__isnull=True)
+                | models.Q(registered_count__lte=models.F("capacity")),
+                name="event_registrations_within_capacity",
+                violation_error_message="Capacity can't be below the number already registered.",
+            ),
         ]
 
     def __str__(self):
@@ -78,6 +97,18 @@ class Event(models.Model):
         )
 
     @property
+    def takes_registrations(self):
+        return self.registration_mode == self.RegistrationMode.REGISTRATION
+
+    @property
+    def is_full(self):
+        return self.capacity is not None and self.registered_count >= self.capacity
+
+    @property
+    def places_left(self):
+        return None if self.capacity is None else max(self.capacity - self.registered_count, 0)
+
+    @property
     def host_can_edit(self):
         return self.status in (self.Status.DRAFT, self.Status.CHANGES_REQUESTED)
 
@@ -85,6 +116,11 @@ class Event(models.Model):
         return f"Clashes with “{clash.title}” in {clash.space} ({clash.when})."
 
     def clean(self):
+        if self.capacity is not None and self.capacity < self.registered_count:
+            taken = self.registered_count
+            raise ValidationError(
+                {"capacity": f"{taken} people are already registered, so capacity can't go lower."}
+            )
         if self.status != self.Status.APPROVED or not (self.space_id and self.start and self.end):
             return
         if self.end > self.start and (clash := self.find_clash()):

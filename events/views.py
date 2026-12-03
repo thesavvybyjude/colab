@@ -21,8 +21,10 @@ def home(request):
 
 def event_detail(request, pk):
     """Shareable public page for one approved event."""
+    from registrations.forms import RegistrationForm
+
     event = get_object_or_404(Event.objects.select_related("space"), pk=pk, status=Event.Status.APPROVED)
-    return render(request, "events/detail.html", {"event": event})
+    return render(request, "events/detail.html", {"event": event, "form": RegistrationForm()})
 
 
 def healthz(request):

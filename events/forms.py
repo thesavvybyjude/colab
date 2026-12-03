@@ -11,7 +11,16 @@ class ProposalForm(forms.ModelForm):
 
     class Meta:
         model = Event
-        fields = ["title", "description", "space", "start", "end", "host_name"]
+        fields = [
+            "title",
+            "description",
+            "space",
+            "start",
+            "end",
+            "host_name",
+            "registration_mode",
+            "capacity",
+        ]
         labels = {"host_name": "Host or organiser", "start": "Starts", "end": "Ends"}
         widgets = {
             "description": forms.Textarea(attrs={"rows": 5}),

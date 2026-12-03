@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}You're registered · CoLab{% endblock %}
+{% block content %}
+  <p><a class="back" href="{% url 'event_detail' event.pk %}">← {{ event.title }}</a></p>
+  {% if existing %}
+    <h1>You're already registered</h1>
+    <p>This phone number already has a place at this event. Here are your details.</p>
+  {% else %}
+    <h1>You're registered</h1>
+  {% endif %}
+  <p class="reference">Your reference <strong>{{ registration.reference }}</strong></p>
+  <dl class="facts">
+    <dt>Name</dt><dd>{{ registration.name }}</dd>
+    <dt>Event</dt><dd>{{ event.title }}</dd>
+    <dt>When</dt><dd>{{ event.when }}</dd>
+    <dt>Where</dt><dd>{{ event.space }}</dd>
+  </dl>
+  <p class="meta">Show this reference or give your phone number at the door. A screenshot works.</p>
+{% endblock %}

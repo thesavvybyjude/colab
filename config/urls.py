@@ -3,6 +3,7 @@ from django.contrib.auth import views as auth_views
 from django.urls import path
 
 from events import views as event_views
+from registrations import views as registration_views
 
 admin.site.site_header = "CoLab admin"
 admin.site.site_title = "CoLab admin"
@@ -11,6 +12,8 @@ admin.site.index_title = "Manage CoLab Jos"
 urlpatterns = [
     path("", event_views.home, name="home"),
     path("events/<int:pk>/", event_views.event_detail, name="event_detail"),
+    path("events/<int:pk>/register/", registration_views.register_view, name="register"),
+    path("events/<int:pk>/registered/<str:reference>/", registration_views.registered, name="registered"),
     path("start/", event_views.after_login, name="after_login"),
     path("proposals/", event_views.my_proposals, name="my_proposals"),
     path("proposals/new/", event_views.propose, name="propose"),

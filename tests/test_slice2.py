@@ -63,6 +63,7 @@ def proposal_form(space, start, end, title="Design Jam"):
         "start": start.strftime("%Y-%m-%dT%H:%M"),
         "end": end.strftime("%Y-%m-%dT%H:%M"),
         "host_name": "Lily",
+        "registration_mode": "registration",
     }
 
 

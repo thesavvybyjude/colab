@@ -10,4 +10,25 @@
     <dt>Host</dt><dd>{{ event.host_name }}</dd>
   </dl>
   <div class="description">{{ event.description|linebreaks }}</div>
+  {% if not event.has_ended %}
+    <section class="register" id="register">
+      {% if not event.takes_registrations %}
+        <p class="notice">Open to all. No registration needed, just come.</p>
+      {% elif event.is_full %}
+        <p class="notice"><strong>Full.</strong> All places for this event are taken.</p>
+      {% else %}
+        <h2>Register</h2>
+        {% if event.places_left is not None %}<p class="meta">{{ event.places_left }} place{{ event.places_left|pluralize }} left</p>{% endif %}
+        <form method="post" action="{% url 'register' event.pk %}" class="stack wide">
+          {% csrf_token %}
+          {% for field in form %}
+            <label>{{ field.label }} {{ field }}
+              {% for error in field.errors %}<span class="error">{{ error }}</span>{% endfor %}
+            </label>
+          {% endfor %}
+          <button type="submit">Register</button>
+        </form>
+      {% endif %}
+    </section>
+  {% endif %}
 {% endblock %}

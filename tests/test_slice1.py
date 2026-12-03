@@ -58,6 +58,7 @@ def admin_form(space, start, end, title="Design Jam", status="approved"):
         "end_1": end.strftime("%H:%M"),
         "host_name": "Lily",
         "status": status,
+        "registration_mode": "registration",
     }
 
 

@@ -1,34 +1,41 @@
 {% extends "base.html" %}
-{% block title %}{{ event.title }} · CoLab{% endblock %}
+{% block title %}{{ event.title }} · CoLab Jos{% endblock %}
 {% block content %}
-  <p><a class="back" href="{% url 'home' %}">All events</a></p>
-  <h1>{{ event.title }}</h1>
-  {% if event.has_ended %}<p class="empty">This event has ended.</p>{% endif %}
-  <dl class="facts">
-    <dt>When</dt><dd>{{ event.when }}</dd>
-    <dt>Where</dt><dd>{{ event.space }}</dd>
-    <dt>Host</dt><dd>{{ event.host_name }}</dd>
-  </dl>
-  <div class="description">{{ event.description|linebreaks }}</div>
-  {% if not event.has_ended %}
-    <section class="register" id="register">
-      {% if not event.takes_registrations %}
-        <p class="notice">Open to all. No registration needed, just come.</p>
-      {% elif event.is_full %}
-        <p class="notice"><strong>Full.</strong> All places for this event are taken.</p>
-      {% else %}
-        <h2>Register</h2>
-        {% if event.places_left is not None %}<p class="meta">{{ event.places_left }} place{{ event.places_left|pluralize }} left</p>{% endif %}
-        <form method="post" action="{% url 'register' event.pk %}" class="stack wide">
-          {% csrf_token %}
-          {% for field in form %}
-            <label>{{ field.label }} {{ field }}
-              {% for error in field.errors %}<span class="error">{{ error }}</span>{% endfor %}
-            </label>
-          {% endfor %}
-          <button type="submit">Register</button>
-        </form>
-      {% endif %}
-    </section>
-  {% endif %}
+  {% url 'home' as home_url %}{% include "includes/back.html" with href=home_url label="All events" %}
+  <div class="event-head">
+    {% include "includes/date_block.html" with large=True %}
+    <div>
+      <h1>{{ event.title }}</h1>
+      {% if event.has_ended %}<p class="meta" style="margin-top:8px">This event has ended</p>{% endif %}
+    </div>
+  </div>
+  <div class="split">
+    <div>
+      <dl class="facts">
+        <dt>When</dt><dd>{{ event.when }}</dd>
+        <dt>Where</dt><dd>{{ event.space }}</dd>
+        <dt>Host</dt><dd>{{ event.host_name }}</dd>
+      </dl>
+      <div class="description">{{ event.description|linebreaks }}</div>
+    </div>
+    {% if not event.has_ended %}
+      <aside class="panel" id="register" aria-labelledby="register-title">
+        {% if not event.takes_registrations %}
+          <h2 id="register-title">Open to all</h2>
+          <p class="meta">No registration needed. Just come along.</p>
+        {% elif event.is_full %}
+          <h2 id="register-title">Full</h2>
+          <p class="meta">All {{ event.capacity }} places are taken.</p>
+        {% else %}
+          <h2 id="register-title">Register</h2>
+          {% if event.places_left is not None %}<p class="meta">{{ event.places_left }} of {{ event.capacity }} place{{ event.capacity|pluralize }} left</p>{% else %}<p class="meta">Free. Takes under a minute.</p>{% endif %}
+          <form method="post" action="{% url 'register' event.pk %}#register" class="form">
+            {% csrf_token %}
+            {% for field in form %}{% include "includes/field.html" %}{% endfor %}
+            <button type="submit">Register</button>
+          </form>
+        {% endif %}
+      </aside>
+    {% endif %}
+  </div>
 {% endblock %}

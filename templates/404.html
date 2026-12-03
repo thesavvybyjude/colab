@@ -1,7 +1,9 @@
 {% extends "base.html" %}
-{% block title %}Page not found · CoLab{% endblock %}
+{% block title %}Page not found · CoLab Jos{% endblock %}
 {% block content %}
-  <h1>Page not found</h1>
-  <p class="empty">This page doesn't exist, or the event is no longer listed.</p>
-  <p><a class="back" href="{% url 'home' %}">See what's on at CoLab</a></p>
+  <div class="narrow">
+    <h1>Page not found</h1>
+    <p class="lede">This page doesn't exist, or the event is no longer listed.</p>
+    <p><a class="button secondary" href="{% url 'home' %}">See what's on at CoLab</a></p>
+  </div>
 {% endblock %}

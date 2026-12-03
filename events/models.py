@@ -83,6 +83,24 @@ class Event(models.Model):
         return f"{start:%a %d %b %Y, %H:%M} – {end:%a %d %b %Y, %H:%M}"
 
     @property
+    def time_range(self):
+        start, end = timezone.localtime(self.start), timezone.localtime(self.end)
+        if start.date() == end.date():
+            return f"{start:%a} {start:%H:%M}–{end:%H:%M}"
+        return f"{start:%a %H:%M} – {end:%a %d %b %H:%M}"
+
+    @property
+    def availability(self):
+        """A short label for lists: (text, kind) or None when there's nothing worth saying."""
+        if not self.takes_registrations:
+            return ("Open to all", "plain")
+        if self.is_full:
+            return ("Full", "done")
+        if self.places_left is not None and self.places_left <= 10:
+            return (f"{self.places_left} place{'s' if self.places_left != 1 else ''} left", "good")
+        return None
+
+    @property
     def has_ended(self):
         return self.end <= timezone.now()
 

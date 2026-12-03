@@ -1,18 +1,44 @@
 {% extends "base.html" %}
-{% block title %}{{ event.title }} · CoLab{% endblock %}
+{% block title %}{{ event.title }} · CoLab Jos{% endblock %}
 {% block content %}
-  <a class="back" href="{% url 'my_proposals' %}">← My proposals</a>
-  <h1>{{ event.title }}</h1>
-  <p><span class="status status-{{ event.status }}">{{ event.get_status_display }}</span></p>
-  {% if event.decision_reason %}
-    <p class="notice">{% if event.status == "rejected" %}Reason{% else %}What to change{% endif %}: {{ event.decision_reason }}</p>
-  {% endif %}
-  <dl class="facts">
-    <dt>When</dt><dd>{{ event.when }}</dd>
-    <dt>Where</dt><dd>{{ event.space }}</dd>
-    <dt>Host</dt><dd>{{ event.host_name }}</dd>
-  </dl>
-  <p>{{ event.description|linebreaksbr }}</p>
-  {% if event.host_can_edit %}<a class="button" href="{% url 'proposal_edit' event.pk %}">Edit and resubmit</a>{% endif %}
-  {% if event.status == "approved" %}<p><a href="{% url 'event_detail' event.pk %}">See the public page</a></p>{% endif %}
+  {% url 'my_proposals' as back_url %}{% include "includes/back.html" with href=back_url label="My proposals" %}
+  <div class="event-head">
+    {% include "includes/date_block.html" with large=True %}
+    <div>
+      <h1>{{ event.title }}</h1>
+      <p style="margin-top:8px"><span class="tag tag-{{ event.status }}">{{ event.get_status_display }}</span></p>
+    </div>
+  </div>
+  <div class="split">
+    <div>
+      <dl class="facts">
+        <dt>When</dt><dd>{{ event.when }}</dd>
+        <dt>Where</dt><dd>{{ event.space }}</dd>
+        <dt>Host</dt><dd>{{ event.host_name }}</dd>
+        <dt>Sign-up</dt><dd>{% if event.takes_registrations %}Registration{% if event.capacity %}, {{ event.capacity }} places{% endif %}{% else %}Open to all{% endif %}</dd>
+      </dl>
+      <div class="description">{{ event.description|linebreaks }}</div>
+    </div>
+    <aside class="panel">
+      {% if event.status == "changes_requested" %}
+        <h2>Changes asked for</h2>
+        <p class="notice warn" style="margin-top:12px">{{ event.decision_reason }}</p>
+        <a class="button" href="{% url 'proposal_edit' event.pk %}">Edit and resubmit</a>
+      {% elif event.status == "rejected" %}
+        <h2>Not approved</h2>
+        <p class="notice" style="margin-top:12px"><span class="label">Reason</span>{{ event.decision_reason }}</p>
+      {% elif event.status == "approved" %}
+        <h2>Approved</h2>
+        <p class="meta">It's live on the public events page.</p>
+        <a class="button secondary" href="{% url 'event_detail' event.pk %}">See the public page</a>
+      {% elif event.status == "draft" %}
+        <h2>Draft</h2>
+        <p class="meta">Not sent for review yet.</p>
+        <a class="button" href="{% url 'proposal_edit' event.pk %}">Edit and submit</a>
+      {% else %}
+        <h2>Waiting for review</h2>
+        <p class="meta">A CoLab admin will approve it or reply with a note. You'll see the decision here.</p>
+      {% endif %}
+    </aside>
+  </div>
 {% endblock %}

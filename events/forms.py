@@ -53,6 +53,7 @@ class DecisionForm(forms.Form):
 
     action = forms.ChoiceField(choices=ACTIONS)
     reason = forms.CharField(
+        label="Note to the host",
         required=False,
         widget=forms.Textarea(attrs={"rows": 3}),
         help_text="Required when rejecting or asking for changes. The host sees it.",

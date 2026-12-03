@@ -1,13 +1,20 @@
 {% extends "base.html" %}
 {% block content %}
-  <h1>What's happening at CoLab</h1>
+  <div class="page-head">
+    <div>
+      <h1>What's happening at CoLab</h1>
+      <p class="lede">Upcoming events at the Jos hub. Pick one to see details and register.</p>
+    </div>
+  </div>
   {% if events %}
     <ul class="event-list">
       {% for event in events %}
         <li>
           <a class="event-row" href="{% url 'event_detail' event.pk %}">
+            {% include "includes/date_block.html" %}
             <span class="event-title">{{ event.title }}</span>
-            <span class="meta">{{ event.when }} · {{ event.space }}</span>
+            <span class="meta"><span>{{ event.time_range }}</span><span>{{ event.space }}</span></span>
+            <span class="side">{% with a=event.availability %}{% if a %}<span class="tag {{ a.1 }}">{{ a.0 }}</span>{% endif %}{% endwith %}</span>
           </a>
         </li>
       {% endfor %}

@@ -3,23 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}CoLab{% endblock %}</title>
+  <title>{% block title %}CoLab Jos events{% endblock %}</title>
   <link rel="icon" href="{% static 'favicon.svg' %}" type="image/svg+xml">
   <link rel="stylesheet" href="{% static 'colab.css' %}">
 </head>
 <body>
+  {% with here=request.resolver_match.url_name %}
   <header class="site-header">
-    <a class="brand" href="{% url 'home' %}">CoLab</a>
-    <nav>
-      {% if user.is_authenticated %}
-        {% if user.is_colab_admin %}<a href="{% url 'review_list' %}">Review</a>{% endif %}
-        <a href="{% url 'my_proposals' %}">My proposals</a>
-        <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="link">Sign out</button></form>
-      {% else %}
-        <a href="{% url 'login' %}">Sign in</a>
-      {% endif %}
-    </nav>
+    <div class="wrap">
+      <a class="brand" href="{% url 'home' %}">CoLab <span>Jos</span></a>
+      <nav class="site-nav" aria-label="Main">
+        {% if user.is_authenticated %}
+          {% if user.is_colab_admin %}<a href="{% url 'review_list' %}"{% if here == "review_list" or here == "review_detail" %} aria-current="page"{% endif %}>Review</a>{% endif %}
+          <a href="{% url 'my_proposals' %}"{% if here == "my_proposals" or here == "proposal_detail" or here == "propose" or here == "proposal_edit" %} aria-current="page"{% endif %}>My proposals</a>
+          <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="link">Sign out</button></form>
+        {% else %}
+          <a href="{% url 'login' %}"{% if here == "login" %} aria-current="page"{% endif %}>Sign in</a>
+        {% endif %}
+      </nav>
+    </div>
   </header>
-  <main>{% block content %}{% endblock %}</main>
+  {% endwith %}
+  <main class="page"><div class="wrap">{% block content %}{% endblock %}</div></main>
+  <footer class="site-footer"><div class="wrap">CoLab Jos · events and sign-ups</div></footer>
 </body>
 </html>

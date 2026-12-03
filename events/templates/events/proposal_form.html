@@ -1,20 +1,32 @@
 {% extends "base.html" %}
-{% block title %}{% if editing %}Edit proposal{% else %}Pitch an event{% endif %} · CoLab{% endblock %}
+{% block title %}{% if editing %}Edit proposal{% else %}Pitch an event{% endif %} · CoLab Jos{% endblock %}
 {% block content %}
-  <a class="back" href="{% url 'my_proposals' %}">← My proposals</a>
-  <h1>{% if editing %}Edit and resubmit{% else %}Pitch an event{% endif %}</h1>
-  {% if editing and event.decision_reason %}
-    <p class="notice">Changes asked for: {{ event.decision_reason }}</p>
-  {% endif %}
-  <p class="meta">We check the space is free as soon as you submit. An admin then approves it before it goes public.</p>
-  {% for error in form.non_field_errors %}<p class="error" role="alert">{{ error }}</p>{% endfor %}
-  <form method="post" class="stack wide">
-    {% csrf_token %}
-    {% for field in form %}
-      <label>{{ field.label }} {{ field }}
-        {% for error in field.errors %}<span class="error">{{ error }}</span>{% endfor %}
-      </label>
-    {% endfor %}
-    <button type="submit">{% if editing %}Resubmit{% else %}Submit for approval{% endif %}</button>
-  </form>
+  <div class="narrow">
+    {% if editing %}{% url 'proposal_detail' event.pk as back_url %}{% include "includes/back.html" with href=back_url label=event.title %}
+    {% else %}{% url 'my_proposals' as back_url %}{% include "includes/back.html" with href=back_url label="My proposals" %}{% endif %}
+    <h1>{% if editing %}Edit and resubmit{% else %}Pitch an event{% endif %}</h1>
+    <p class="lede">We check the space is free when you submit. A CoLab admin approves it before it goes public.</p>
+    {% if editing and event.decision_reason %}
+      <p class="notice warn" style="margin-top:16px"><span class="label">What to change</span>{{ event.decision_reason }}</p>
+    {% endif %}
+    <form method="post" class="form" style="margin-top:24px">
+      {% csrf_token %}
+      {% for error in form.non_field_errors %}<p class="alert" role="alert">{{ error }}</p>{% endfor %}
+      {% include "includes/field.html" with field=form.title %}
+      {% include "includes/field.html" with field=form.description %}
+      <div class="pair">
+        {% include "includes/field.html" with field=form.space %}
+        {% include "includes/field.html" with field=form.host_name %}
+      </div>
+      <div class="pair">
+        {% include "includes/field.html" with field=form.start %}
+        {% include "includes/field.html" with field=form.end %}
+      </div>
+      <div class="pair">
+        {% include "includes/field.html" with field=form.registration_mode %}
+        {% include "includes/field.html" with field=form.capacity %}
+      </div>
+      <button type="submit">{% if editing %}Resubmit for approval{% else %}Submit for approval{% endif %}</button>
+    </form>
+  </div>
 {% endblock %}

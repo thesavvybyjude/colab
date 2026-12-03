@@ -1,8 +1,11 @@
 {% extends "base.html" %}
-{% block title %}My proposals · CoLab{% endblock %}
+{% block title %}My proposals · CoLab Jos{% endblock %}
 {% block content %}
   <div class="page-head">
-    <h1>My proposals</h1>
+    <div>
+      <h1>My proposals</h1>
+      <p class="lede">Events you've pitched and what the CoLab team decided.</p>
+    </div>
     <a class="button" href="{% url 'propose' %}">Pitch an event</a>
   </div>
   {% if proposals %}
@@ -10,13 +13,15 @@
       {% for event in proposals %}
         <li>
           <a class="event-row" href="{% url 'proposal_detail' event.pk %}">
-            <span class="event-title">{{ event.title }} <span class="status status-{{ event.status }}">{{ event.get_status_display }}</span></span>
-            <span class="meta">{{ event.when }} · {{ event.space }}</span>
+            {% include "includes/date_block.html" %}
+            <span class="event-title">{{ event.title }}</span>
+            <span class="meta"><span>{{ event.time_range }}</span><span>{{ event.space }}</span></span>
+            <span class="side"><span class="tag tag-{{ event.status }}">{{ event.get_status_display }}</span></span>
           </a>
         </li>
       {% endfor %}
     </ul>
   {% else %}
-    <p class="empty">You haven't pitched an event yet.</p>
+    <p class="empty">You haven't pitched an event yet. Pitch one and the CoLab team will review it.</p>
   {% endif %}
 {% endblock %}

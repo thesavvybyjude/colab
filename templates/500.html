@@ -1,7 +1,9 @@
 {% extends "base.html" %}
-{% block title %}Something went wrong · CoLab{% endblock %}
+{% block title %}Something went wrong · CoLab Jos{% endblock %}
 {% block content %}
-  <h1>Something went wrong</h1>
-  <p class="empty">Sorry, that didn't work on our side. Please try again in a moment.</p>
-  <p><a class="back" href="{% url 'home' %}">Back to CoLab events</a></p>
+  <div class="narrow">
+    <h1>Something went wrong</h1>
+    <p class="lede">That didn't work on our side. Please try again in a moment.</p>
+    <p><a class="button secondary" href="{% url 'home' %}">Back to CoLab events</a></p>
+  </div>
 {% endblock %}

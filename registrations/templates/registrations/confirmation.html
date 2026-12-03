@@ -1,19 +1,23 @@
 {% extends "base.html" %}
-{% block title %}You're registered · CoLab{% endblock %}
+{% block title %}You're registered · CoLab Jos{% endblock %}
 {% block content %}
-  <p><a class="back" href="{% url 'event_detail' event.pk %}">← {{ event.title }}</a></p>
-  {% if existing %}
-    <h1>You're already registered</h1>
-    <p>This phone number already has a place at this event. Here are your details.</p>
-  {% else %}
-    <h1>You're registered</h1>
-  {% endif %}
-  <p class="reference">Your reference <strong>{{ registration.reference }}</strong></p>
-  <dl class="facts">
-    <dt>Name</dt><dd>{{ registration.name }}</dd>
-    <dt>Event</dt><dd>{{ event.title }}</dd>
-    <dt>When</dt><dd>{{ event.when }}</dd>
-    <dt>Where</dt><dd>{{ event.space }}</dd>
-  </dl>
-  <p class="meta">Show this reference or give your phone number at the door. A screenshot works.</p>
+  <div class="narrow">
+    {% url 'event_detail' event.pk as back_url %}{% include "includes/back.html" with href=back_url label=event.title %}
+    <h1>{% if existing %}You're already registered{% else %}You're registered{% endif %}</h1>
+    <p class="lede">{% if existing %}This phone number already has a place at this event.{% else %}Your place is saved.{% endif %} Show this at the door, or give your phone number. A screenshot works.</p>
+    <div class="ticket">
+      <div class="ticket-main">
+        {% include "includes/date_block.html" %}
+        <div>
+          <h2>{{ event.title }}</h2>
+          <p class="meta">{{ event.when }}<br>{{ event.space }}, CoLab Jos</p>
+        </div>
+      </div>
+      <div class="ticket-stub">
+        <span class="meta">Reference</span>
+        <span class="ticket-ref">{{ registration.reference }}</span>
+        <span class="ticket-name">{{ registration.name }}</span>
+      </div>
+    </div>
+  </div>
 {% endblock %}

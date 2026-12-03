@@ -1,0 +1,16 @@
+{% extends "staff.html" %}
+{% block title %}{{ title }} · CoLab Jos{% endblock %}
+{% block content %}
+  {% if back %}<a class="back" href="{{ back.0 }}">← {{ back.1 }}</a>{% endif %}
+  <div class="page-head"><div><h1>{{ title }}</h1>{% if lede %}<p class="lede">{{ lede }}</p>{% endif %}</div></div>
+  {% for n in notices %}<p class="notice{% if n.1 %} {{ n.1 }}{% endif %}">{{ n.0 }}</p>{% endfor %}
+  <div class="split">
+    <form method="post" class="form inline-submit panel" enctype="multipart/form-data">
+      {% csrf_token %}
+      {% if form.non_field_errors %}<p class="alert" role="alert">{{ form.non_field_errors|join:" " }}</p>{% endif %}
+      {% for field in form %}{% if field.is_hidden %}{{ field }}{% elif field.field.widget.input_type == "checkbox" %}<label class="check">{{ field }}<span>{{ field.label }}{% if field.help_text %}<br><span class="meta">{{ field.help_text }}</span>{% endif %}</span></label>{% else %}{% include "includes/field.html" %}{% endif %}{% endfor %}
+      <button type="submit">{{ submit|default:"Save" }}</button>
+    </form>
+    {% if aside %}<aside class="panel">{{ aside }}</aside>{% endif %}
+  </div>
+{% endblock %}

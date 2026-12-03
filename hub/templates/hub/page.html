@@ -1,0 +1,22 @@
+{% extends "staff.html" %}
+{% block title %}{{ title }} · CoLab Jos{% endblock %}
+{% block content %}
+  {% if back %}<a class="back" href="{{ back.0 }}">← {{ back.1 }}</a>{% endif %}
+  <div class="page-head">
+    <div><h1>{{ title }}</h1>{% if lede %}<p class="lede">{{ lede }}</p>{% endif %}</div>
+    {% if actions %}<div class="actions">{% for a in actions %}<a class="button{% if not forloop.first %} secondary{% endif %}" href="{{ a.1 }}">{{ a.0 }}</a>{% endfor %}</div>{% endif %}
+  </div>
+  {% for n in notices %}<p class="notice{% if n.1 %} {{ n.1 }}{% endif %}">{{ n.0 }}</p>{% endfor %}
+  {% if stats %}<div class="stats">{% for s in stats %}<div class="stat"><div class="label">{{ s.0 }}</div><div class="value">{{ s.1 }}</div>{% if s.2 %}<div class="note">{{ s.2 }}</div>{% endif %}</div>{% endfor %}</div>{% endif %}
+  {% block above %}{{ above }}{% endblock %}
+  {% if filters %}<nav class="filters" aria-label="Filter">{% for f in filters %}<a href="{{ f.1 }}"{% if f.2 %} aria-current="true"{% endif %}>{{ f.0 }}</a>{% endfor %}</nav>{% endif %}
+  {% if cols %}
+    {% if rows %}
+      <div class="table-wrap"><table class="data">
+        <thead><tr>{% for c in cols %}<th{% if c.1 %} class="{{ c.1 }}"{% endif %}>{{ c.0 }}</th>{% endfor %}</tr></thead>
+        <tbody>{% for r in rows %}<tr>{% for cell in r %}<td{% with c=cols|slice:forloop.counter|last %}{% if c.1 %} class="{{ c.1 }}"{% endif %}{% endwith %}>{{ cell }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+      </table></div>
+    {% else %}<p class="empty">{{ empty|default:"Nothing here yet." }}</p>{% endif %}
+  {% endif %}
+  {% block below %}{{ below }}{% endblock %}
+{% endblock %}

@@ -40,7 +40,10 @@ def healthz(request):
 @login_required
 def after_login(request):
     """Send each role to its own starting screen."""
-    return redirect("review_list" if request.user.is_colab_admin else "my_proposals")
+    from hub.nav import nav_for
+
+    nav = nav_for(request.user, "")
+    return redirect(nav[0]["links"][0]["url"] if nav else "home")
 
 
 # Host screens: a host only ever sees proposals they submitted.

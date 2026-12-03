@@ -28,3 +28,5 @@ extend-exclude = ["*/migrations/*"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "DJ"]
+# The formatter keeps code at 110; long user-facing strings are left whole rather than split mid-sentence.
+ignore = ["E501"]

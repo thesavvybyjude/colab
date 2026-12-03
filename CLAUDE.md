@@ -2,8 +2,8 @@
 
 Events and publicity system for CoLab's Jos branch. Staff publish events, the public sees and registers, staff check people in, each event gets a ready-to-post graphic.
 
-- What to build: `specs/001-events-core/spec.md` (user stories, acceptance scenarios, FR-001 to FR-028)
-- How and in what order: `specs/001-events-core/plan.md` (slices 0 to 5)
+- v1 (done through Slice 3): `specs/001-events-core/spec.md` and `plan.md`
+- Hub OS (13 modules, 10 roles): `specs/002-hub-os/spec.md`; build in layer order, one module at a time
 - Progress: the Status table in `README.md`
 
 ## Commands
@@ -27,7 +27,9 @@ Docker (PostgreSQL): `docker compose up --build`, stop with `docker compose down
 - Keep it small: server-rendered Django templates, no JavaScript framework, no new dependencies without saying why.
 - Neutral styling only. CoLab's branding comes later.
 - Times are Africa/Lagos. Phone is the main contact field.
-- Out of scope for v1 (do not build): social media posting, payments, waitlists, QR check-in, reminders, recurring events, courses.
+- Scope widened on 3 Dec 2026 to the full Hub OS (owner's decision): payments, QR check-in and courses are now in scope.
+  Still out: posting to social networks automatically (record and schedule only), recurring events, WhatsApp sending.
+- Roles: one person can hold several (RoleGrant). The ops manager passes every role check. Whoever asks can't approve.
 
 ## Machine limits
 
@@ -35,4 +37,4 @@ This laptop has 14 GB RAM and runs other containers. Prefer SQLite and `runserve
 
 ## Git
 
-Commit at the end of each working step with a clear message. Ask before pushing.
+Commit at the end of each working step with a clear message. The owner approved pushing each finished module to main.

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="shell">
+  <aside class="side" aria-label="Your areas">
+    <a class="brand" href="{% url 'after_login' %}">CoLab <span>Jos</span></a>
+    <p class="who">{{ user.display_name }}<span>{{ user.role_labels|join:" · " }}</span></p>
+    {% for group in staff_nav %}
+      <p class="side-label">{{ group.label }}</p>
+      {% for link in group.links %}<a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.text }}</a>{% endfor %}
+    {% endfor %}
+    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="link">Sign out</button></form>
+  </aside>
+  <details class="topbar">
+    <summary><span class="brand">CoLab <span>Jos</span></span><span class="menu">Menu</span></summary>
+    <nav aria-label="Your areas">
+      {% for group in staff_nav %}<p class="side-label">{{ group.label }}</p>{% for link in group.links %}<a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.text }}</a>{% endfor %}{% endfor %}
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="link">Sign out</button></form>
+    </nav>
+  </details>
+  <main class="shell-main">
+    {% if messages %}{% for m in messages %}<p class="notice{% if m.tags == 'error' %} warn{% endif %}" role="status">{{ m }}</p>{% endfor %}{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+{% endblock %}

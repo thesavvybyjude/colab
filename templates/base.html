@@ -8,12 +8,14 @@
   <link rel="stylesheet" href="{% static 'colab.css' %}">
 </head>
 <body>
+{% block body %}
   {% with here=request.resolver_match.url_name %}
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="{% url 'home' %}">CoLab <span>Jos</span></a>
       <nav class="site-nav" aria-label="Main">
         {% if user.is_authenticated %}
+          <a href="{% url 'after_login' %}">My CoLab</a>
           {% if user.is_colab_admin %}<a href="{% url 'review_list' %}"{% if here == "review_list" or here == "review_detail" %} aria-current="page"{% endif %}>Review</a>{% endif %}
           <a href="{% url 'my_proposals' %}"{% if here == "my_proposals" or here == "proposal_detail" or here == "propose" or here == "proposal_edit" %} aria-current="page"{% endif %}>My proposals</a>
           <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="link">Sign out</button></form>
@@ -26,5 +28,6 @@
   {% endwith %}
   <main class="page"><div class="wrap">{% block content %}{% endblock %}</div></main>
   <footer class="site-footer"><div class="wrap">CoLab Jos · events and sign-ups</div></footer>
+{% endblock %}
 </body>
 </html>

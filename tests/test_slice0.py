@@ -33,7 +33,8 @@ def test_staff_can_sign_in(client, django_user_model):
     assert response.status_code == 302
     # Slice 2: sign-in lands on the role's own starting screen.
     assert response["Location"] == reverse("after_login")
-    assert client.get(response["Location"])["Location"] == reverse("review_list")
+    # A v1 admin is now the ops manager, who starts on Today at the hub.
+    assert client.get(response["Location"])["Location"] == reverse("hub:today")
 
 
 def test_host_sign_in_lands_on_their_proposals(client, django_user_model):

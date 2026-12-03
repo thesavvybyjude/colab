@@ -1,0 +1,19 @@
+{% extends "staff.html" %}
+{% block title %}Profile and privacy · CoLab Jos{% endblock %}
+{% block content %}
+  <div class="page-head"><div><h1>Profile and privacy</h1><p class="lede">What CoLab knows about you, and how to take it with you.</p></div></div>
+  <div class="split">
+    <form method="post" class="form inline-submit panel">{% csrf_token %}
+      {% for field in form %}{% include "includes/field.html" %}{% endfor %}
+      <button type="submit">Save changes</button>
+    </form>
+    <aside class="panel">
+      <h2>Your data</h2>
+      <p class="meta" style="margin-top:8px">Download everything CoLab holds about you, or delete your account. Payment records we must keep by law stay, without your name.</p>
+      <div class="actions" style="display:grid;gap:8px;margin-top:16px">
+        <a class="button secondary" href="{% url 'me:export' %}">Download my data</a>
+        <a class="button secondary" href="{% url 'me:delete' %}" style="color:var(--error)">Delete my account</a>
+      </div>
+    </aside>
+  </div>
+{% endblock %}

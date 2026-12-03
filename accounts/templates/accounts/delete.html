@@ -1,0 +1,11 @@
+{% extends "staff.html" %}
+{% block title %}Delete my account · CoLab Jos{% endblock %}
+{% block content %}
+  <a class="back" href="{% url 'me:profile' %}">← Profile</a>
+  <h1>Delete your account?</h1>
+  <p class="lede">Your name, phone and email are removed and you're signed out. Tickets and payments stay on record without your name.</p>
+  <form method="post" class="form inline-submit panel" style="max-width:480px;margin-top:24px">{% csrf_token %}
+    <label class="field"><span>Type DELETE to confirm</span><input name="confirm" autocomplete="off"></label>
+    <button type="submit" class="danger">Delete my account</button>
+  </form>
+{% endblock %}

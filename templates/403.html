@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Not for your role · CoLab Jos{% endblock %}
+{% block content %}
+  <h1>Not for your role</h1>
+  <p class="lede">This screen belongs to another role at CoLab. If you need it, ask the ops manager.</p>
+  <p><a class="button secondary" href="{% url 'after_login' %}">Back to your start page</a></p>
+{% endblock %}

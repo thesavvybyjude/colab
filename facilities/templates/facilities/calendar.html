@@ -1,0 +1,14 @@
+{% extends "staff.html" %}
+{% block title %}Hub calendar · CoLab Jos{% endblock %}
+{% block content %}
+  <div class="page-head">
+    <div><h1>Hub calendar</h1><p class="lede">Week of {{ days.0|date:"j M" }}. Rooms, events, course sessions and maintenance in one place.</p></div>
+    {% if can_book %}<div class="actions"><a class="button" href="{% url 'facilities:book' %}">Book a room</a>{% if user.is_colab_admin %}<a class="button secondary" href="{% url 'facilities:closed' %}">Close a day</a>{% endif %}</div>{% endif %}
+  </div>
+  <nav class="filters"><a href="?week={{ prev }}">← Previous week</a><a href="?">This week</a><a href="?week={{ next }}">Next week →</a></nav>
+  <div class="table-wrap"><table class="data cal">
+    <thead><tr><th>Room</th>{% for d in days %}<th{% if d == today %} class="today"{% endif %}>{{ d|date:"D j" }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for row in grid %}<tr><td><strong>{{ row.space }}</strong></td>{% for items in row.cells %}<td>{% for i in items %}<span class="cal-item {{ i.kind }}">{{ i.text }}</span>{% empty %}<span class="meta">—</span>{% endfor %}</td>{% endfor %}</tr>{% empty %}<tr><td colspan="8" class="meta">Add rooms in the admin first.</td></tr>{% endfor %}</tbody>
+  </table></div>
+  <p class="meta">Key: <span class="cal-item event">Event</span> <span class="cal-item course">Course session</span> <span class="cal-item manual">Booking</span> <span class="cal-item maintenance">Maintenance</span> <span class="cal-item closed">Closed</span></p>
+{% endblock %}

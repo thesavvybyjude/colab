@@ -1,0 +1,22 @@
+{% extends "staff.html" %}
+{% block title %}Who's inside · CoLab Jos{% endblock %}
+{% block content %}
+  <div class="page-head"><div><h1>Who's inside now</h1><p class="lede">Live headcount from check-ins and visitor sign-ins. Exits never depend on this system.</p></div></div>
+  {% for n in notices %}<p class="notice warn">{{ n.0 }}</p>{% endfor %}
+  <div class="stats">
+    <div class="stat"><div class="label">Inside now</div><div class="value">{{ h.total }}</div><div class="note">of {{ h.limit }} safe limit</div><div class="bar"><i style="width:{{ pct }}%"></i></div></div>
+    {% for k, label in kinds %}<div class="stat"><div class="label">{{ label }}s</div><div class="value">{% for kk, v in h.by.items %}{% if kk == k %}{{ v }}{% endif %}{% endfor %}</div></div>{% endfor %}
+  </div>
+  <div class="split">
+    <div>
+      {% if rows %}<div class="table-wrap"><table class="data"><thead><tr><th>Name</th><th>As</th><th>In since</th><th></th></tr></thead><tbody>{% for r in rows %}<tr>{% for c in r %}<td>{{ c }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>{% else %}<p class="empty">Nobody is signed in.</p>{% endif %}
+      <h2 class="section-title">Recent movement</h2>
+      <ul class="event-list">{% for at, text in movement %}<li style="padding:10px 0"><span class="mono meta">{{ at|date:"H:i" }}</span> &nbsp; {{ text }}</li>{% empty %}<li class="meta" style="padding:10px 0">Nothing yet.</li>{% endfor %}</ul>
+    </div>
+    <aside class="panel">
+      <h2>Check someone in</h2>
+      <form method="post" class="form" style="margin-top:12px">{% csrf_token %}{% include "includes/field.html" with field=form.person %}<button type="submit">Mark as inside</button></form>
+      <form method="post" style="margin-top:16px">{% csrf_token %}<button class="secondary" name="fix" value="1" style="width:100%">Close missed check-outs from earlier days</button></form>
+    </aside>
+  </div>
+{% endblock %}

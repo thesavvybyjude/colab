@@ -1,0 +1,12 @@
+{% extends "staff.html" %}
+{% block title %}Devices · CoLab Jos{% endblock %}
+{% block content %}
+  <div class="page-head"><div><h1>Devices</h1><p class="lede">What's connected, by network. Only the last part of each device address is shown.</p></div></div>
+  {% for d in alerts %}
+    <div class="notice warn"><strong>Unknown device on the staff network</strong> since {{ d.first_seen|date:"H:i" }} (ends {{ d.mac_tail }}). Block it or assign it to someone.
+      <form method="post" class="form" style="margin-top:12px;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">{% csrf_token %}<input type="hidden" name="device" value="{{ d.pk }}">
+        <input name="name" placeholder="Device name" aria-label="Device name">{{ form.owner }}
+        <button type="submit" name="action" value="assign">Assign owner</button><button type="submit" class="danger" name="action" value="block">Block unknown device</button></form></div>
+  {% endfor %}
+  {% if rows %}<div class="table-wrap"><table class="data"><thead><tr><th>Device</th><th>Owner</th><th>Network</th><th>State</th><th>Last seen</th><th></th></tr></thead><tbody>{% for r in rows %}<tr>{% for c in r %}<td>{{ c }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>{% else %}<p class="empty">No devices reported yet.</p>{% endif %}
+{% endblock %}

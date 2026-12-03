@@ -3,6 +3,7 @@ from django.contrib.auth import views as auth_views
 from django.urls import include, path
 
 from events import views as event_views
+from reception import views as reception_views
 from registrations import views as registration_views
 
 admin.site.site_header = "CoLab admin"
@@ -25,6 +26,11 @@ urlpatterns = [
     path("login/", auth_views.LoginView.as_view(), name="login"),
     path("logout/", auth_views.LogoutView.as_view(), name="logout"),
     path("hub/", include("hub.urls")),
+    path("calendar/", include("facilities.urls")),
+    path("desk/", include("access.urls")),
+    path("inquiries/", include("reception.urls")),
+    path("network/", include("network.urls")),
+    path("ask/", reception_views.ask, name="ask"),
     path("me/", include("accounts.urls")),
     path("admin/", admin.site.urls),
 ]

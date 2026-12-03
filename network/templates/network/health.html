@@ -1,0 +1,19 @@
+{% extends "staff.html" %}
+{% block title %}Network health · CoLab Jos{% endblock %}
+{% block content %}
+  <div class="page-head"><div><h1>Network health</h1><p class="lede">Totals only. No browsing data is collected.</p></div></div>
+  {% if unknown %}<p class="notice warn">{{ unknown }} unknown device{{ unknown|pluralize }} on the staff network. <a href="{% url 'network:devices' %}">Block or assign</a></p>{% endif %}
+  <div class="stats">
+    <div class="stat"><div class="label">Status</div><div class="value">{{ st }}</div><div class="note">{{ aps|length }} access point{{ aps|length|pluralize }} reporting</div></div>
+    <div class="stat"><div class="label">Devices</div><div class="value">{{ devices }}</div><div class="note">connected now</div></div>
+    <div class="stat"><div class="label">Bandwidth</div><div class="value">{{ bw }}%</div><div class="note">average across access points</div></div>
+    <div class="stat"><div class="label">Uptime</div><div class="value">{{ uptime }}</div><div class="note">last 30 days</div></div>
+  </div>
+  <div class="panel" style="margin-bottom:24px">
+    <h2>Connected devices by hour, today</h2>
+    <div class="hours">{% for h in hours %}<div class="hour{% if forloop.last %} now{% endif %}"><span class="v">{{ h.value }}</span><i style="height:{{ h.pct }}%"></i><span class="meta">{{ h.label }}</span></div>{% endfor %}</div>
+  </div>
+  <div class="panel"><h2>Access points</h2>
+    {% for s in aps %}<div style="margin-top:14px"><div style="display:flex;justify-content:space-between"><span>{{ s.access_point }}{% if not s.up %} <span class="tag done">Down</span>{% endif %}</span><span class="meta">{{ s.devices }} devices</span></div><div class="bar"><i style="width:{% widthratio s.devices ap_total 100 %}%"></i></div></div>{% empty %}<p class="meta" style="margin-top:8px">No readings yet. The router agent posts to /network/ingest/.</p>{% endfor %}
+  </div>
+{% endblock %}

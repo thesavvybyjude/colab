@@ -125,6 +125,11 @@ def decide(pk, action, reason, user):
             return "This proposal is no longer waiting for a decision."
         if action == "approve" and (clash := event.find_clash()):
             return f"{event.clash_message(clash)} Ask the host for another time."
+        if action == "approve":
+            from facilities.services import find_clash
+
+            if msg := find_clash(event.space, event.start, event.end, exclude_event=event):
+                return f"{msg} Ask the host for another time."
         event.status = DECISIONS[action]
         event.decided_by = user
         event.decided_at = timezone.now()
@@ -137,6 +142,14 @@ def decide(pk, action, reason, user):
             clash = Event(pk=event.pk, space=event.space, start=event.start, end=event.end).find_clash()
             name = f"“{clash.title}”" if clash else "another event"
             return f"Clashes with {name} that was just approved. Ask the host for another time."
+    if event.status == Event.Status.APPROVED:
+        from hub import bus
+        from hub.services import audit
+
+        audit(
+            user, "event.approved", f"{user.display_name} approved {event.title}", target=("event", event.pk)
+        )
+        bus.event_approved.send(Event, event=event)
     return None
 
 

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Question sent{% endblock %}
+{% block content %}
+  <h1>Thanks, {{ inquiry.name }}</h1>
+  <p class="lede">Your question reached the CoLab team. Someone will reply on {{ inquiry.phone }} by {{ inquiry.follow_up_on|date:"l j F" }}.</p>
+  <p><a class="button secondary" href="{% url 'home' %}">See what's on</a></p>
+{% endblock %}

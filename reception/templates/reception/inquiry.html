@@ -1,0 +1,20 @@
+{% extends "staff.html" %}
+{% block title %}{{ i.name }} · Inquiries{% endblock %}
+{% block content %}
+  <a class="back" href="{% url 'reception:inquiries' %}">← Inquiries</a>
+  <div class="page-head"><div><h1>{{ i.get_topic_display }}: {{ i.name }}</h1><p class="lede">{{ i.get_channel_display }} · {{ i.created_at|date:"j M H:i" }} · {{ i.phone }}{% if i.email %} · {{ i.email }}{% endif %}</p></div>
+    {% if i.overdue %}<span class="tag done">Overdue</span>{% endif %}</div>
+  <div class="split">
+    <div>
+      <div class="panel"><p style="margin:0">{{ i.question|linebreaksbr }}</p></div>
+      <h2 class="section-title">Notes</h2>
+      {% for n in i.notes.all %}<p class="notice"><span class="label">{{ n.author.display_name }} · {{ n.at|date:"j M H:i" }}</span>{{ n.text }}</p>{% empty %}<p class="meta">No notes yet.</p>{% endfor %}
+      {% if answers %}<h2 class="section-title">Ready answers</h2>{% for a in answers %}<details class="panel" style="margin-bottom:8px;padding:14px 18px"><summary>{{ a.question }}</summary><p style="margin-top:8px">{{ a.answer }}</p></details>{% endfor %}{% endif %}
+    </div>
+    <aside class="panel">
+      <form method="post" class="form">{% csrf_token %}{% for field in form %}{% include "includes/field.html" %}{% endfor %}<button type="submit">Save</button></form>
+      {% if i.converted_user %}<p class="notice" style="margin-top:16px">Member record: {{ i.converted_user.display_name }}</p>{% else %}
+      <form method="post" style="margin-top:16px">{% csrf_token %}<button class="secondary" name="convert" value="member" style="width:100%">Turn into a member record</button></form>{% endif %}
+    </aside>
+  </div>
+{% endblock %}

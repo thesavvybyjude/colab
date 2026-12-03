@@ -1,0 +1,13 @@
+{% extends "staff.html" %}
+{% block title %}Wi-Fi access · CoLab Jos{% endblock %}
+{% block content %}
+  <div class="page-head"><div><h1>Wi-Fi access</h1><p class="lede">Who gets which network, and when access ends.</p></div></div>
+  <div class="table-wrap"><table class="data"><thead><tr><th>Network</th><th>Who</th><th>Access ends</th><th>Code at check-in</th><th>Remove on expiry</th></tr></thead><tbody>
+    {% for p in policies %}<tr><td><strong>{{ p.get_network_display }}</strong></td><td>{{ p.who }}</td><td>{{ p.access_ends }}</td>
+      {% for field, on in p.toggles %}{% endfor %}
+      <td><form method="post" class="inline-form">{% csrf_token %}<input type="hidden" name="policy" value="{{ p.pk }}"><button class="secondary" name="field" value="on_checkin">{% if p.on_checkin %}On{% else %}Off{% endif %}</button></form></td>
+      <td><form method="post" class="inline-form">{% csrf_token %}<input type="hidden" name="policy" value="{{ p.pk }}"><button class="secondary" name="field" value="remove_on_expiry">{% if p.remove_on_expiry %}On{% else %}Off{% endif %}</button></form></td></tr>{% endfor %}
+  </tbody></table></div>
+  <div class="page-head"><h2>Active codes ({{ grants|length }})</h2>{% if policies %}<form method="post">{% csrf_token %}<input type="hidden" name="policy" value="{{ policies.0.pk }}"><button class="secondary" name="field" value="expire">Remove expired codes now</button></form>{% endif %}</div>
+  {% if grants %}<div class="table-wrap"><table class="data"><thead><tr><th>Person</th><th>Network</th><th>Code</th><th>Ends</th></tr></thead><tbody>{% for g in grants %}<tr><td>{{ g.person }}</td><td>{{ g.get_network_display }}</td><td class="mono">{{ g.code }}</td><td>{{ g.valid_until|date:"j M H:i" }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<p class="empty">No active codes.</p>{% endif %}
+{% endblock %}

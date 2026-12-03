@@ -1,0 +1,14 @@
+{% extends "staff.html" %}
+{% block title %}Visitor pass · CoLab Jos{% endblock %}
+{% block content %}
+  <a class="back" href="{% url 'access:visitors' %}">← Visitor sign-in</a>
+  <h1>Visitor pass</h1>
+  <p class="lede">Print it, or show it on screen. It ends at {{ vp.valid_until|date:"H:i" }}.</p>
+  <div class="ticket">
+    <div class="ticket-main"><div><p class="meta" style="margin:0;letter-spacing:.12em">VISITOR PASS</p><h2 style="font-size:24px;margin-top:6px">{{ vp.name }}</h2>
+      <p class="meta">{{ vp.get_purpose_display }}{% if vp.visiting %} · {{ vp.visiting }}{% endif %} · {{ vp.created_at|date:"H:i" }}</p></div></div>
+    <div class="ticket-stub"><span class="meta">Pass</span><span class="ticket-ref">{{ vp.code }}</span>
+      {% if wifi %}<span class="meta" style="margin-top:8px">Wi-Fi: {{ wifi.network }}</span><span class="mono" style="font-size:20px">{{ wifi.code }}</span>{% endif %}</div>
+  </div>
+  <p style="margin-top:20px"><button class="secondary" onclick="window.print()">Print pass</button></p>
+{% endblock %}

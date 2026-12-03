@@ -260,3 +260,15 @@ table.data a { font-weight: 500; }
 .inline-form button { min-height: 36px; padding: 0 12px; font-size: 14px; }
 .check { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; }
 .check input { width: 20px; height: 20px; min-height: 0; margin-top: 2px; flex: none; }
+.cal td { min-width: 120px; }
+.cal th.today { color: var(--accent-ink); }
+.cal-item { display: block; font-size: 13px; line-height: 1.35; padding: 4px 8px; border-radius: 6px; margin-bottom: 4px; background: var(--raised); }
+.cal-item.event { background: var(--accent-soft); color: var(--accent-ink); }
+.cal-item.course { background: rgba(31, 80, 140, 0.08); color: #1f508c; }
+.cal-item.maintenance, .cal-item.closed { background: rgba(138, 90, 0, 0.08); color: var(--warn); }
+p.meta .cal-item { display: inline-block; }
+.hours { display: grid; grid-template-columns: repeat(9, 1fr); gap: 8px; align-items: end; height: 180px; margin-top: 16px; }
+.hour { display: grid; grid-template-rows: auto 1fr auto; height: 100%; text-align: center; gap: 4px; }
+.hour i { align-self: end; display: block; background: var(--raised); border-radius: 6px 6px 2px 2px; min-height: 2px; }
+.hour.now i { background: var(--accent); }
+.hour .v { font-size: 12px; color: var(--muted); }

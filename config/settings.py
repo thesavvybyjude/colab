@@ -33,6 +33,10 @@ INSTALLED_APPS = [
     "events",
     "registrations",
     "hub",
+    "facilities",
+    "access",
+    "reception",
+    "network",
 ]
 
 MIDDLEWARE = [

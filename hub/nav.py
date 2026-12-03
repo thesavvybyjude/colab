@@ -35,6 +35,7 @@ NAV = [
             ("Visitor sign-in", "access:visitors"),
             ("Who's inside", "access:inside"),
             ("Inquiries", "reception:inquiries"),
+            ("Members", "membership:members"),
             ("Log a payment", "payments:cash"),
         ],
     ),
@@ -76,7 +77,7 @@ NAV = [
         [
             ("My tickets", "me:tickets"),
             ("My courses", "me:courses"),
-            ("Membership", "me:membership"),
+            ("Membership", "membership:mine"),
             ("Profile", "me:profile"),
             ("Notifications", "me:notifications"),
         ],

@@ -38,7 +38,9 @@ def buy_view(request, pk):
     form = RegistrationForm(request.POST)
     if not tt.on_sale:
         form.add_error(None, f"{tt.name} tickets are no longer on sale.")
-    elif tt.members_only and not (request.user.is_authenticated and request.user.has_role("member")):
+    elif tt.members_only and not __import__("membership.models", fromlist=["x"]).active_membership(
+        request.user
+    ):
         form.add_error(None, "Member tickets need a member account. Sign in first.")
     if form.is_valid() and not form.errors:
         outcome, order = buy(event, tt, **form.cleaned_data, user=request.user)

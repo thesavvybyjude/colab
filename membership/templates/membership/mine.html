@@ -1,0 +1,17 @@
+{% extends "staff.html" %}
+{% block title %}Membership · CoLab Jos{% endblock %}
+{% block content %}
+  <div class="page-head"><div><h1>Membership</h1></div></div>
+  {% if m %}
+    {% if renew_soon %}<p class="notice warn">Your plan ends in {{ m.days_left }} day{{ m.days_left|pluralize }}. Renew to keep your desk.</p>{% endif %}
+    <div class="stats">
+      <div class="stat"><div class="label">Plan</div><div class="value" style="font-size:22px">{{ m.plan.name }}</div><div class="note">₦{{ m.plan.price_naira }} / {{ m.plan.period_days }} days</div></div>
+      <div class="stat"><div class="label">Status</div><div class="value" style="font-size:22px">{{ m.get_status_display }}</div><div class="note">until {{ m.ends|date:"j M Y" }}</div></div>
+      <div class="stat"><div class="label">Desk days left</div><div class="value">{% if m.desk_days_left is None %}Every day{% else %}{{ m.desk_days_left }}{% endif %}</div>{% if m.plan.desk_days %}<div class="note">{{ m.desk_days_used }} of {{ m.plan.desk_days }} used</div>{% endif %}</div>
+    </div>
+    <form method="post" class="actions">{% csrf_token %}
+      <button type="submit" name="action" value="renew">Renew now</button>
+      {% if m.status == "active" %}<button type="submit" class="secondary" name="action" value="pause">Pause membership</button>{% elif m.status == "paused" %}<button type="submit" class="secondary" name="action" value="resume">Resume</button>{% endif %}
+    </form>
+  {% else %}<p class="empty">You're not a member yet. <a href="{% url 'membership:plans' %}">See the plans</a></p>{% endif %}
+{% endblock %}

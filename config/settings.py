@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     "network",
     "payments",
     "ticketing",
+    "membership",
 ]
 
 MIDDLEWARE = [

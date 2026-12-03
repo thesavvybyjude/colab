@@ -33,6 +33,7 @@ urlpatterns = [
     path("ask/", reception_views.ask, name="ask"),
     path("", include("payments.urls")),
     path("", include("ticketing.urls")),
+    path("", include("membership.urls")),
     path("me/", include("accounts.urls")),
     path("admin/", admin.site.urls),
 ]

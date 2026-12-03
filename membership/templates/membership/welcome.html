@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% block content %}<div class="narrow"><p class="notice">Payment confirmed. Receipt {{ order.reference }}.</p><h1>Welcome, {{ m.user.first_name }}</h1>
+<p class="lede">You're on {{ m.plan.name }} until {{ m.ends|date:"l j F Y" }}. Show your name at the front desk on your first visit.</p>
+<p><a class="button secondary" href="{% url 'home' %}">See what's on</a></p></div>{% endblock %}

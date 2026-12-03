@@ -1,0 +1,10 @@
+{% extends "staff.html" %}
+{% block title %}Draft announcement · {{ e.title }}{% endblock %}
+{% block content %}
+  <a class="back" href="{% url 'publishing:home' %}">← Publicity</a>
+  <div class="page-head"><div><h1>Draft announcement</h1><p class="lede">{{ e.title }}. A draft for a person to check; nothing is sent from here.</p></div></div>
+  <form method="post" class="form panel" style="max-width:720px">{% csrf_token %}
+    <label class="field"><span>Text</span><textarea name="text" rows="10">{{ text }}</textarea></label>
+    {% if can_email %}<button type="submit">Turn into an email draft</button>{% endif %}
+  </form>
+{% endblock %}

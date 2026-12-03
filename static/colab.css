@@ -294,3 +294,5 @@ fieldset.types .check { border: 1px solid var(--line-strong); border-radius: var
 .graphics figure { margin: 0; display: grid; gap: 10px; }
 .graphics .g svg, .graphics .g img { width: 100%; height: auto; display: block; border-radius: 12px; box-shadow: 0 1px 0 var(--line), 0 8px 24px rgba(0,0,0,.08); }
 @media (max-width: 559px) { .graphics { grid-template-columns: 1fr; } }
+.ask input { flex: 1; min-width: 220px; }
+.answer { margin-bottom: 24px; border-left: 3px solid var(--accent); }

@@ -1,0 +1,20 @@
+{% extends "staff.html" %}
+{% block title %}Reports · CoLab Jos{% endblock %}
+{% block content %}
+  <div class="page-head"><div><h1>Reports</h1><p class="lede">Answers come only from the areas your roles can see: {{ facts|length }} of 6.</p></div></div>
+  <form method="post" class="filters ask">{% csrf_token %}{{ form.question }}<button type="submit">Ask</button></form>
+  {% if reply %}<div class="panel answer"><p class="meta" style="margin:0">{{ reply.text }}</p><p style="margin:8px 0 0">{{ reply.answer|linebreaksbr }}</p><p class="meta" style="margin:8px 0 0">{% if reply.by_model %}Written by Claude from{% else %}From{% endif %} {{ reply.areas|join:", "|default:"no" }} data · check before sharing</p></div>{% endif %}
+  {% if facts.occupancy or facts.events or facts.money %}
+  <h2 class="section-title">Daily summary</h2>
+  <div class="stats">
+    {% if facts.occupancy %}<div class="stat"><div class="label">Inside now</div><div class="value">{{ facts.occupancy.inside_now }}</div><div class="note">of {{ facts.occupancy.safe_limit }}</div></div>{% endif %}
+    {% if facts.events %}<div class="stat"><div class="label">Events today</div><div class="value">{{ facts.events.events_today|length }}</div><div class="note">{{ facts.events.proposals_waiting }} proposals waiting</div></div>
+      <div class="stat"><div class="label">Registrations</div><div class="value">{{ facts.events.registrations_last_7_days }}</div><div class="note">last 7 days</div></div>{% endif %}
+    {% if facts.money %}<div class="stat"><div class="label">Collected</div><div class="value">₦{{ facts.money.collected_this_month_naira|floatformat:"0g" }}</div><div class="note">this month</div></div>{% endif %}
+    {% if facts.inquiries %}<div class="stat"><div class="label">Open inquiries</div><div class="value">{{ facts.inquiries.inquiries_open }}</div><div class="note">{{ facts.inquiries.inquiries_overdue }} overdue</div></div>{% endif %}
+    {% if facts.network %}<div class="stat"><div class="label">Network</div><div class="value" style="font-size:22px">{{ facts.network.network_status }}</div><div class="note">{{ facts.network.devices_connected }} devices</div></div>{% endif %}
+  </div>{% endif %}
+  <h2 class="section-title">Download</h2>
+  <ul class="event-list">{% for k, label in reports %}<li class="checkin-row"><span>{{ label }}</span><a class="button secondary" href="{% url 'reports:download' k %}">CSV</a></li>{% empty %}<li class="meta" style="padding:10px 0">No reports for your role.</li>{% endfor %}</ul>
+  {% if recent %}<h2 class="section-title">Your recent questions</h2><ul class="event-list">{% for q in recent %}<li style="padding:10px 0"><strong>{{ q.text }}</strong><br><span class="meta">{{ q.answer|truncatechars:160 }}</span></li>{% endfor %}</ul>{% endif %}
+{% endblock %}

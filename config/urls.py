@@ -38,6 +38,7 @@ urlpatterns = [
     path("", include("courses.urls")),
     path("", include("comms.urls")),
     path("publicity/", include("publishing.urls")),
+    path("reports/", include("reports.urls")),
     path("me/", include("accounts.urls")),
     path("admin/", admin.site.urls),
 ]

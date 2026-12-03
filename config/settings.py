@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     "courses",
     "comms",
     "publishing",
+    "reports",
 ]
 
 MIDDLEWARE = [

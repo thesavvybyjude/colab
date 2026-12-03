@@ -1,0 +1,3 @@
+<h2>Add a cohort</h2>
+<form method="post" class="form" style="margin-top:12px">{% csrf_token %}{% for field in form %}{% include "includes/field.html" %}{% endfor %}<button type="submit">Add cohort</button></form>
+{% if c.cohorts.all %}<h2 class="section-title">Cohorts</h2><ul class="event-list">{% for h in c.cohorts.all %}<li style="padding:10px 0"><a href="{% url 'courses:cohort' h.pk %}">{{ h.name }}</a> <span class="meta">{{ h.starts|date:"j M" }} · {{ h.enrolled_count }}/{{ h.capacity }}</span></li>{% endfor %}</ul>{% endif %}

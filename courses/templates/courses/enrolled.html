@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% block content %}<div class="narrow"><p class="notice">Payment confirmed. Receipt {{ order.reference }}.</p><h1>You're enrolled</h1>
+<p class="lede">{{ e.cohort }} starts {{ e.cohort.starts|date:"l j F" }} in {{ e.cohort.space }}.{% if e.owes_kobo %} The balance of ₦{% widthratio e.owes_kobo 100 1 %} is due before the course ends.{% endif %}</p>
+<p><a class="button secondary" href="{% url 'courses:mine' %}">My courses</a></p></div>{% endblock %}

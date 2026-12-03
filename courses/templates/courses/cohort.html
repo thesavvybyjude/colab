@@ -1,0 +1,21 @@
+{% extends "staff.html" %}
+{% block title %}{{ h }} · CoLab Jos{% endblock %}
+{% block content %}
+  <a class="back" href="{% url 'courses:edit' h.course.pk %}">← {{ h.course.title }}</a>
+  <div class="page-head"><div><h1>{{ h.course.title }}: {{ h.name }}</h1><p class="lede">{{ h.starts|date:"j M" }}–{{ h.ends|date:"j M Y" }} · {{ h.space }} · {{ h.enrolled_count }} of {{ h.capacity }} enrolled</p></div>
+    <form method="post">{% csrf_token %}<button class="secondary" name="action" value="finish">Apply completion rule{% if h.course.certificates %} and send certificates{% endif %}</button></form></div>
+  <div class="split">
+    <div>
+      <h2 class="section-title" style="margin-top:0">Sessions</h2>
+      <ul class="event-list">{% for s in sessions %}<li class="checkin-row"><div><strong>{{ s.number }}. {{ s.title }}</strong><br><span class="meta">{{ s.start|date:"D j M, H:i" }}–{{ s.end|date:"H:i" }}</span></div>{% if s.start < now %}<a class="button secondary" href="{% url 'courses:attendance' s.pk %}">Attendance</a>{% else %}<span class="tag">Booked</span>{% endif %}</li>{% empty %}<li class="empty">No sessions yet.</li>{% endfor %}</ul>
+      <h2 class="section-title">Students</h2>
+      <ul class="event-list">{% for e in enrolments %}<li class="checkin-row"><div><strong>{{ e.name }}</strong><br><span class="meta">{{ e.phone }}{% if e.owes_kobo %} · owes ₦{% widthratio e.owes_kobo 100 1 %}{% endif %}</span></div>{% if e.certificate_code %}<a class="tag good" href="{% url 'courses:certificate' e.certificate_code %}">Certificate</a>{% else %}<span class="tag">{{ e.get_status_display }}</span>{% endif %}</li>{% empty %}<li class="empty">Nobody enrolled yet.</li>{% endfor %}</ul>
+      <h2 class="section-title">Materials and exercises</h2>
+      <ul class="event-list">{% for m in materials %}<li style="padding:10px 0">{% if m.link %}<a href="{{ m.link }}">{{ m.title }}</a>{% elif m.file %}<a href="{{ m.file.url }}">{{ m.title }}</a>{% else %}{{ m.title }}{% endif %} <span class="meta">{{ m.get_kind_display }}{% if m.due %} · due {{ m.due|date:"j M" }}{% endif %}</span></li>{% empty %}<li class="meta" style="padding:10px 0">None yet.</li>{% endfor %}</ul>
+    </div>
+    <aside>
+      <form method="post" class="form panel">{% csrf_token %}<h2>Add a session</h2><p class="meta" style="margin:0">Books {{ h.space }} in the hub calendar.</p>{% for field in sform %}{% include "includes/field.html" %}{% endfor %}<button type="submit">Add session</button></form>
+      <form method="post" enctype="multipart/form-data" class="form panel" style="margin-top:16px">{% csrf_token %}<h2>Add material</h2>{% for field in mform %}{% include "includes/field.html" %}{% endfor %}<button type="submit">Add</button></form>
+    </aside>
+  </div>
+{% endblock %}

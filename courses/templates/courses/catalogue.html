@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Courses · CoLab Jos{% endblock %}
+{% block content %}
+  <h1>Courses</h1>
+  <p class="lede">Multi-week classes at CoLab Jos, taught in person.</p>
+  <div class="cards" style="margin-top:24px">{% for c in courses %}
+    <a class="panel course-card" href="{% url 'courses:course' c.pk %}"><span class="meta">{{ c.level }}{% with h=c.cohorts.all|first %}{% if h %} · starts {{ h.starts|date:"j M" }}{% endif %}{% endwith %}</span>
+      <strong style="font-size:20px">{{ c.title }}</strong><span class="meta">{{ c.summary }}</span><span style="font-weight:500">{% if c.price_kobo %}₦{{ c.price_naira }}{% else %}Free{% endif %}</span></a>
+  {% empty %}<p class="empty">No courses open right now.</p>{% endfor %}</div>
+{% endblock %}

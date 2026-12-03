@@ -39,7 +39,15 @@ NAV = [
             ("Log a payment", "payments:cash"),
         ],
     ),
-    ("courses", "Courses", [("Courses", "courses:staff_list"), ("Enrolments", "courses:enrolments")]),
+    (
+        "courses",
+        "Courses",
+        [
+            ("Courses", "courses:staff_list"),
+            ("Enrolments", "courses:enrolments"),
+            ("Hub calendar", "facilities:calendar"),
+        ],
+    ),
     (
         "media",
         "Media",
@@ -76,7 +84,7 @@ NAV = [
         "Me",
         [
             ("My tickets", "me:tickets"),
-            ("My courses", "me:courses"),
+            ("My courses", "courses:mine"),
             ("Membership", "membership:mine"),
             ("Profile", "me:profile"),
             ("Notifications", "me:notifications"),

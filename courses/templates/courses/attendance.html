@@ -1,0 +1,11 @@
+{% extends "staff.html" %}
+{% block title %}Attendance · {{ s }}{% endblock %}
+{% block content %}
+  <a class="back" href="{% url 'courses:cohort' s.cohort.pk %}">← {{ s.cohort }}</a>
+  <div class="page-head"><div><h1>Session {{ s.number }} attendance</h1><p class="lede">{{ s.title }} · {{ s.start|date:"D j M, H:i" }}</p></div></div>
+  <form method="post">{% csrf_token %}
+    <ul class="event-list">{% for r in rows %}<li class="checkin-row"><div><strong>{{ r.e.name }}</strong><br><span class="meta">{{ r.p.present }} of {{ r.p.held }} so far ({{ r.p.pct }}%){% if r.p.pct < s.cohort.course.min_attendance_pct %} · falling behind{% endif %}</span></div>
+      <span class="seg"><label><input type="radio" name="e{{ r.e.pk }}" value="present"{% if r.present %} checked{% endif %}> Present</label><label><input type="radio" name="e{{ r.e.pk }}" value="absent"{% if r.present is False %} checked{% endif %}> Absent</label></span></li>{% empty %}<li class="empty">Nobody enrolled.</li>{% endfor %}</ul>
+    <button type="submit" style="margin-top:16px">Save attendance</button>
+  </form>
+{% endblock %}

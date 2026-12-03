@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Certificate {{ e.certificate_code }}{% endblock %}
+{% block content %}
+  <div class="certificate panel">
+    <p class="meta" style="letter-spacing:.14em">COLAB JOS · CERTIFICATE OF COMPLETION</p>
+    <h1 style="margin-top:24px">{{ e.name }}</h1>
+    <p class="lede">completed <strong>{{ e.cohort.course.title }}</strong>, {{ e.cohort.name }}, {{ e.cohort.starts|date:"F" }}–{{ e.cohort.ends|date:"F Y" }}.</p>
+    <p class="meta mono" style="margin-top:32px">{{ e.certificate_code }} · verify at this address</p>
+  </div>
+  <p style="margin-top:16px"><button class="secondary" onclick="window.print()">Print</button></p>
+{% endblock %}

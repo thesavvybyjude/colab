@@ -34,6 +34,7 @@ urlpatterns = [
     path("", include("payments.urls")),
     path("", include("ticketing.urls")),
     path("", include("membership.urls")),
+    path("", include("courses.urls")),
     path("me/", include("accounts.urls")),
     path("admin/", admin.site.urls),
 ]

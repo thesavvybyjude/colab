@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ c.title }} · CoLab Jos{% endblock %}
+{% block content %}
+  {% url 'courses:catalogue' as back_url %}{% include "includes/back.html" with href=back_url label="All courses" %}
+  <h1>{{ c.title }}</h1><p class="lede">{{ c.summary }}</p>
+  {% for m in messages %}<p class="notice">{{ m }}</p>{% endfor %}
+  <div class="split">
+    <div><dl class="facts"><dt>Level</dt><dd>{{ c.level }}</dd><dt>Price</dt><dd>{% if c.price_kobo %}₦{{ c.price_naira }}{% if c.instalments %} (or two instalments){% endif %}{% else %}Free{% endif %}</dd><dt>To complete</dt><dd>Attend {{ c.min_attendance_pct }}% of sessions{% if c.certificates %}, then get a certificate{% endif %}</dd></dl>
+      <div class="description">{{ c.description|linebreaks }}</div></div>
+    <aside class="panel" id="enrol">
+      {% if cohorts %}<h2>Enrol</h2>
+        <form method="post" class="form" style="margin-top:12px">{% csrf_token %}
+          {% if form.non_field_errors %}<p class="alert">{{ form.non_field_errors|join:" " }}</p>{% endif %}
+          <fieldset class="types"><legend class="meta">Choose a cohort</legend>{% for h in cohorts %}<label class="check"><input type="radio" name="cohort" value="{{ h.pk }}"{% if h.places_left == 0 %} disabled{% elif forloop.first %} checked{% endif %}><span><strong>{{ h.name }}</strong><br><span class="meta">{{ h.starts|date:"j M" }}–{{ h.ends|date:"j M" }} · {{ h.space }} · {% if h.places_left %}{{ h.places_left }} seats left{% else %}Full{% endif %}</span></span></label>{% endfor %}</fieldset>
+          {% for field in form %}{% if field.name == "instalment" %}{% if c.instalments %}<label class="check">{{ field }}<span>{{ field.label }}</span></label>{% endif %}{% else %}{% include "includes/field.html" %}{% endif %}{% endfor %}
+          <button type="submit">{% if c.price_kobo %}Continue to payment{% else %}Enrol{% endif %}</button>
+        </form>
+      {% else %}<h2>No cohort open</h2><p class="meta">The next cohort isn't scheduled yet. <a href="{% url 'ask' %}">Ask to be told</a>.</p>{% endif %}
+    </aside>
+  </div>
+{% endblock %}

@@ -31,7 +31,17 @@ def test_staff_can_sign_in(client, django_user_model):
     django_user_model.objects.create_user(username="ada", password="a-long-test-password", role="admin")
     response = client.post(reverse("login"), {"username": "ada", "password": "a-long-test-password"})
     assert response.status_code == 302
-    assert response["Location"] == reverse("home")
+    # Slice 2: sign-in lands on the role's own starting screen.
+    assert response["Location"] == reverse("after_login")
+    assert client.get(response["Location"])["Location"] == reverse("review_list")
+
+
+def test_host_sign_in_lands_on_their_proposals(client, django_user_model):
+    django_user_model.objects.create_user(username="lily", password="a-long-test-password", role="host")
+    response = client.post(
+        reverse("login"), {"username": "lily", "password": "a-long-test-password"}, follow=True
+    )
+    assert response.redirect_chain[-1][0] == reverse("my_proposals")
 
 
 def test_new_users_default_to_host_role(django_user_model):

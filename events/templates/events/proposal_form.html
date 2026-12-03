@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{% if editing %}Edit proposal{% else %}Pitch an event{% endif %} · CoLab{% endblock %}
+{% block content %}
+  <a class="back" href="{% url 'my_proposals' %}">← My proposals</a>
+  <h1>{% if editing %}Edit and resubmit{% else %}Pitch an event{% endif %}</h1>
+  {% if editing and event.decision_reason %}
+    <p class="notice">Changes asked for: {{ event.decision_reason }}</p>
+  {% endif %}
+  <p class="meta">We check the space is free as soon as you submit. An admin then approves it before it goes public.</p>
+  {% for error in form.non_field_errors %}<p class="error" role="alert">{{ error }}</p>{% endfor %}
+  <form method="post" class="stack wide">
+    {% csrf_token %}
+    {% for field in form %}
+      <label>{{ field.label }} {{ field }}
+        {% for error in field.errors %}<span class="error">{{ error }}</span>{% endfor %}
+      </label>
+    {% endfor %}
+    <button type="submit">{% if editing %}Resubmit{% else %}Submit for approval{% endif %}</button>
+  </form>
+{% endblock %}

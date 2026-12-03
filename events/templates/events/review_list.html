@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Review proposals · CoLab{% endblock %}
+{% block content %}
+  <h1>Proposals waiting for you</h1>
+  {% if waiting %}
+    <ul class="event-list">
+      {% for event in waiting %}
+        <li>
+          <a class="event-row" href="{% url 'review_detail' event.pk %}">
+            <span class="event-title">{{ event.title }}</span>
+            <span class="meta">{{ event.when }} · {{ event.space }} · from {{ event.submitted_by.get_full_name|default:event.submitted_by.username|default:"staff" }}</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="empty">Nothing to review right now.</p>
+  {% endif %}
+  <p class="meta"><a href="{% url 'admin:index' %}">Open the full admin</a> to add events, spaces and accounts.</p>
+{% endblock %}

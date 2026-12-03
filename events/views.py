@@ -1,8 +1,13 @@
-from django.db import connection
-from django.http import JsonResponse
-from django.shortcuts import get_object_or_404, render
+from functools import wraps
+
+from django.contrib.auth.decorators import login_required
+from django.core.exceptions import PermissionDenied
+from django.db import IntegrityError, connection, transaction
+from django.http import Http404, JsonResponse
+from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 
+from .forms import DecisionForm, ProposalForm
 from .models import Event
 
 
@@ -28,3 +33,118 @@ def healthz(request):
     except Exception:
         return JsonResponse({"status": "error", "database": "unreachable"}, status=503)
     return JsonResponse({"status": "ok"})
+
+
+@login_required
+def after_login(request):
+    """Send each role to its own starting screen."""
+    return redirect("review_list" if request.user.is_colab_admin else "my_proposals")
+
+
+# Host screens: a host only ever sees proposals they submitted.
+
+
+def own_proposal(request, pk):
+    return get_object_or_404(Event.objects.select_related("space"), pk=pk, submitted_by=request.user)
+
+
+@login_required
+def my_proposals(request):
+    proposals = Event.objects.filter(submitted_by=request.user).select_related("space").order_by("-start")
+    return render(request, "events/my_proposals.html", {"proposals": proposals})
+
+
+@login_required
+def propose(request):
+    form = ProposalForm(request.POST or None, initial={"host_name": request.user.get_full_name()})
+    if request.method == "POST" and form.is_valid():
+        event = form.save(commit=False)
+        event.submitted_by = request.user
+        event.status = Event.Status.SUBMITTED
+        event.save()
+        return redirect("proposal_detail", pk=event.pk)
+    return render(request, "events/proposal_form.html", {"form": form, "editing": False})
+
+
+@login_required
+def proposal_detail(request, pk):
+    return render(request, "events/proposal_detail.html", {"event": own_proposal(request, pk)})
+
+
+@login_required
+def proposal_edit(request, pk):
+    event = own_proposal(request, pk)
+    if not event.host_can_edit:
+        raise Http404("This proposal can't be edited right now.")
+    form = ProposalForm(request.POST or None, instance=event)
+    if request.method == "POST" and form.is_valid():
+        event = form.save(commit=False)
+        event.status = Event.Status.SUBMITTED
+        event.save()
+        return redirect("proposal_detail", pk=event.pk)
+    return render(request, "events/proposal_form.html", {"form": form, "editing": True, "event": event})
+
+
+# Admin review screens.
+
+
+def colab_admin_required(view):
+    @wraps(view)
+    @login_required
+    def wrapper(request, *args, **kwargs):
+        if not request.user.is_colab_admin:
+            raise PermissionDenied
+        return view(request, *args, **kwargs)
+
+    return wrapper
+
+
+@colab_admin_required
+def review_list(request):
+    waiting = Event.objects.filter(status=Event.Status.SUBMITTED).select_related("space", "submitted_by")
+    return render(request, "events/review_list.html", {"waiting": waiting})
+
+
+DECISIONS = {
+    "approve": Event.Status.APPROVED,
+    "reject": Event.Status.REJECTED,
+    "request_changes": Event.Status.CHANGES_REQUESTED,
+}
+
+
+def decide(pk, action, reason, user):
+    """Apply an admin's decision. Returns an error message, or None if it was applied."""
+    with transaction.atomic():
+        event = Event.objects.select_for_update().select_related("space").get(pk=pk)
+        if event.status != Event.Status.SUBMITTED:
+            return "This proposal is no longer waiting for a decision."
+        if action == "approve" and (clash := event.find_clash()):
+            return f"{event.clash_message(clash)} Ask the host for another time."
+        event.status = DECISIONS[action]
+        event.decided_by = user
+        event.decided_at = timezone.now()
+        event.decision_reason = reason.strip()
+        try:
+            with transaction.atomic():
+                event.save()
+        except IntegrityError:
+            # Another admin approved a clashing event between our check and our save.
+            clash = Event(pk=event.pk, space=event.space, start=event.start, end=event.end).find_clash()
+            name = f"“{clash.title}”" if clash else "another event"
+            return f"Clashes with {name} that was just approved. Ask the host for another time."
+    return None
+
+
+@colab_admin_required
+def review_detail(request, pk):
+    event = get_object_or_404(Event.objects.select_related("space", "submitted_by"), pk=pk)
+    form = DecisionForm(request.POST or None)
+    error = None
+    if request.method == "POST" and form.is_valid():
+        error = decide(pk, form.cleaned_data["action"], form.cleaned_data["reason"], request.user)
+        if error is None:
+            return redirect("review_list")
+    clash = event.find_clash() if event.status == Event.Status.SUBMITTED else None
+    return render(
+        request, "events/review_detail.html", {"event": event, "form": form, "error": error, "clash": clash}
+    )

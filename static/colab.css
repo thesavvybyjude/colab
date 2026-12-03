@@ -49,3 +49,22 @@ button[type="submit"] {
 .facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0 0 16px; }
 .facts dt { color: var(--muted); }
 .facts dd { margin: 0; }
+
+/* Slice 2: proposals and review. */
+nav { display: flex; gap: 16px; align-items: center; }
+.page-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.page-head h1 { margin: 0; }
+.stack.wide { max-width: 480px; }
+textarea, select { font: inherit; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; }
+select { min-height: 44px; }
+.button {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border-radius: 8px;
+  background: var(--accent); color: #fff; text-decoration: none;
+}
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+button.secondary { background: none; color: var(--text); border: 1px solid var(--line); }
+.notice { padding: 12px 16px; border-radius: 8px; background: rgba(28, 28, 27, 0.05); }
+.status { font-size: 0.85rem; font-weight: 500; color: var(--muted); margin-left: 8px; }
+.status-approved { color: var(--accent); }
+.status-rejected { color: var(--error); }
+.status-changes_requested { color: #8a5a00; }

@@ -12,9 +12,11 @@
     <a class="brand" href="{% url 'home' %}">CoLab</a>
     <nav>
       {% if user.is_authenticated %}
+        {% if user.is_colab_admin %}<a href="{% url 'review_list' %}">Review</a>{% endif %}
+        <a href="{% url 'my_proposals' %}">My proposals</a>
         <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="link">Sign out</button></form>
       {% else %}
-        <a href="{% url 'login' %}">Staff sign-in</a>
+        <a href="{% url 'login' %}">Sign in</a>
       {% endif %}
     </nav>
   </header>

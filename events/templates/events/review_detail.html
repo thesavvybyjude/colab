@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Review: {{ event.title }} · CoLab{% endblock %}
+{% block content %}
+  <a class="back" href="{% url 'review_list' %}">← Waiting for review</a>
+  <h1>{{ event.title }}</h1>
+  <p><span class="status status-{{ event.status }}">{{ event.get_status_display }}</span></p>
+  <dl class="facts">
+    <dt>When</dt><dd>{{ event.when }}</dd>
+    <dt>Where</dt><dd>{{ event.space }}</dd>
+    <dt>Host</dt><dd>{{ event.host_name }}</dd>
+    <dt>Pitched by</dt><dd>{{ event.submitted_by.get_full_name|default:event.submitted_by.username|default:"staff" }}</dd>
+  </dl>
+  <p>{{ event.description|linebreaksbr }}</p>
+  {% if error %}<p class="error" role="alert">{{ error }}</p>
+  {% elif clash %}<p class="error" role="alert">Clashes with “{{ clash.title }}” ({{ clash.when }}). It can't be approved for this slot.</p>{% endif %}
+  {% if event.status == "submitted" %}
+    <form method="post" class="stack wide">
+      {% csrf_token %}
+      <label>Reason or note {{ form.reason }}
+        {% for error in form.reason.errors %}<span class="error">{{ error }}</span>{% endfor %}
+        <span class="meta">{{ form.reason.help_text }}</span>
+      </label>
+      <div class="actions">
+        <button type="submit" name="action" value="approve">Approve</button>
+        <button type="submit" name="action" value="request_changes" class="secondary">Ask for changes</button>
+        <button type="submit" name="action" value="reject" class="secondary">Reject</button>
+      </div>
+    </form>
+  {% endif %}
+{% endblock %}

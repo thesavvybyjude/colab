@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}My proposals · CoLab{% endblock %}
+{% block content %}
+  <div class="page-head">
+    <h1>My proposals</h1>
+    <a class="button" href="{% url 'propose' %}">Pitch an event</a>
+  </div>
+  {% if proposals %}
+    <ul class="event-list">
+      {% for event in proposals %}
+        <li>
+          <a class="event-row" href="{% url 'proposal_detail' event.pk %}">
+            <span class="event-title">{{ event.title }} <span class="status status-{{ event.status }}">{{ event.get_status_display }}</span></span>
+            <span class="meta">{{ event.when }} · {{ event.space }}</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="empty">You haven't pitched an event yet.</p>
+  {% endif %}
+{% endblock %}

@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils import timezone
@@ -32,6 +33,14 @@ class Event(models.Model):
     end = models.DateTimeField()
     host_name = models.CharField(max_length=200)
     status = models.CharField(max_length=20, choices=Status.choices, default=Status.DRAFT)
+    submitted_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="proposals"
+    )
+    decided_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
+    )
+    decided_at = models.DateTimeField(null=True, blank=True)
+    decision_reason = models.TextField(blank=True)
 
     class Meta:
         ordering = ["start"]
@@ -68,8 +77,15 @@ class Event(models.Model):
             .first()
         )
 
+    @property
+    def host_can_edit(self):
+        return self.status in (self.Status.DRAFT, self.Status.CHANGES_REQUESTED)
+
+    def clash_message(self, clash):
+        return f"Clashes with “{clash.title}” in {clash.space} ({clash.when})."
+
     def clean(self):
         if self.status != self.Status.APPROVED or not (self.space_id and self.start and self.end):
             return
         if self.end > self.start and (clash := self.find_clash()):
-            raise ValidationError(f"Clashes with “{clash.title}” in {clash.space} ({clash.when}).")
+            raise ValidationError(self.clash_message(clash))

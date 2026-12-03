@@ -10,8 +10,8 @@ What it should do is in [`specs/001-events-core/spec.md`](specs/001-events-core/
 |---|---|---|
 | 0 Foundation | Public home page, staff sign-in, admin, health check, Docker, CI | Done |
 | 1 Staff publish, public sees | Spaces and events in the admin, public upcoming list and event pages, no overlapping approved events in a space (enforced in the database) | Done |
-| 2 Pitch and approve | | Next |
-| 3 Registration | | |
+| 2 Pitch and approve | Hosts sign in, pitch events and see only their own; clash check at submission; admins approve, reject or ask for changes (reason required) on a review screen; approvals recorded with who and when; a second proposal for an approved slot can't be approved | Done |
+| 3 Registration | | Next |
 | 4 Check-in | | |
 | 5 Publicity | | |
 
@@ -39,7 +39,7 @@ docker compose exec web python manage.py createsuperuser
 
 Stop it with `docker compose down`. It doesn't start by itself at boot.
 
-Open http://localhost:8000. Staff sign in at `/login/`; the admin is at `/admin/`.
+Open http://localhost:8000. Staff and hosts sign in at `/login/`. Admins land on `/review/`, hosts on `/proposals/`; the full admin is at `/admin/`.
 
 ## Checks
 
